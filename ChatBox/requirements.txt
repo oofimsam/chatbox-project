@@ -1,0 +1,21 @@
+# --- Core Web Framework ---
+Flask==2.3.3
+Flask-SocketIO==5.3.6
+
+# --- SocketIO backend dependencies ---
+python-socketio==5.8.0
+python-engineio==4.8.0
+eventlet==0.33.3   # async WebSocket support
+
+# --- Database (MySQL) ---
+mysql-connector-python==8.3.0
+
+# --- Security / Encryption ---
+bcrypt==4.1.2
+cryptography==42.0.8
+
+# --- Client-side communication ---
+requests==2.31.0
+
+# --- Utilities ---
+typing-extensions==4.9.0
