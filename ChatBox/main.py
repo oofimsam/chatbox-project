@@ -1,470 +1,1592 @@
+"""
+ChatBox - Modern Secure Encrypted Chat Client
+====================
+A beautiful, modern chat application with end-to-end encryption
+Built with CustomTkinter for an elegant, native-like experience
+"""
+
+import customtkinter as ctk
 import tkinter as tk
-from tkinter import ttk, scrolledtext, filedialog, messagebox
+from tkinter import filedialog, messagebox
 import threading
 import requests
 import socketio
 from datetime import datetime
 from cryptography.fernet import Fernet
 import os
-import io
 import tempfile
 import time
 from PIL import Image, ImageTk
-import base64
 import atexit
 import uuid
+import json
+from typing import Dict, List, Optional, Callable, Any
+import logging
+from pathlib import Path
 
-# Optional audio libraries
+# Optional audio libraries with graceful degradation
 try:
     import sounddevice as sd
     import soundfile as sf
-except Exception:
+    AUDIO_RECORDING_AVAILABLE = True
+except ImportError:
     sd = None
     sf = None
+    AUDIO_RECORDING_AVAILABLE = False
 
 try:
     import pygame
     pygame.mixer.pre_init(frequency=22050, size=-16, channels=2, buffer=512)
     pygame.mixer.init()
-    AUDIO_BACKEND = 'pygame'
-    print("Audio backend: pygame")
-except Exception as e:
-    AUDIO_BACKEND = None
-    print(f"No audio backend available: {e}")
+    AUDIO_PLAYBACK_AVAILABLE = True
+except ImportError:
+    pygame = None
+    AUDIO_PLAYBACK_AVAILABLE = False
 
-# ... (Config and utility functions remain the same) ...
-HTTP_SERVER_URL = os.getenv("CHAT_SERVER_URL", "http://localhost:5000")
-WS_SERVER_URL = os.getenv("CHAT_WS_URL", "http://localhost:5000")
-UPLOAD_ENDPOINT = f"{HTTP_SERVER_URL}/upload"
-MEDIA_BASE = f"{HTTP_SERVER_URL}/media"
-COLORS = {'bg':'#2b2b2b','fg':'#ffffff','select_bg':'#404040','select_fg':'#ffffff','entry_bg':'#404040','entry_fg':'#ffffff','button_bg':'#505050','button_fg':'#ffffff','button_active':'#606060','accent':'#0d7377','accent_hover':'#14a085','error':'#ff6b6b','success':'#27ae60','info':'#3498db','you_color':'#00bcd4','other_color':'#ff9800','system_color':'#9e9e9e','admin_color':'#FFD700'}
-def iso_to_time(iso_str):
-    try:
-        from datetime import timezone
-        utc_time=datetime.fromisoformat(iso_str.replace('Z','+00:00'));
-        if utc_time.tzinfo is None:utc_time=utc_time.replace(tzinfo=timezone.utc)
-        local_time=utc_time.astimezone();return local_time.strftime("%H:%M:%S")
-    except Exception:return datetime.now().strftime("%H:%M:%S")
-def save_bytes_to_temp(prefix,ext,data_bytes):
-    if not ext.startswith('.'):ext='.'+ext
-    ext=os.path.basename(ext)
-    if'..'in ext or'/'in ext or'\\'in ext:raise ValueError("Invalid file extension")
-    if len(data_bytes)>50*1024*1024:raise ValueError("File too large")
-    try:
-        fd,path=tempfile.mkstemp(suffix=ext,prefix=prefix,dir=tempfile.gettempdir())
-        try:
-            with os.fdopen(fd,"wb")as f:f.write(data_bytes);f.flush();os.fsync(f.fileno())
-        except Exception as e:
-            try:os.close(fd)
-            except:pass
-            raise e
-        if not os.path.exists(path):raise Exception("Temporary file was not created")
-        actual_size=os.path.getsize(path)
-        if actual_size!=len(data_bytes):
-            try:os.remove(path)
-            except:pass
-            raise Exception(f"File size mismatch - expected {len(data_bytes)}, got {actual_size}")
-        try:os.chmod(path,0o600)
-        except:pass
-        return path
-    except Exception as e:print(f"[ERROR] save_bytes_to_temp failed: {e}");raise e
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Import configuration from config module
+from config import Config as ServerConfig
+
+# Configuration with environment variable support
+class Config:
+    """Application configuration with environment variable fallbacks"""
+
+    # Server Configuration
+    HTTP_SERVER_URL = f"http://{ServerConfig.SERVER_HOST}:{ServerConfig.SERVER_PORT}"
+    WS_SERVER_URL = f"http://{ServerConfig.SERVER_HOST}:{ServerConfig.SERVER_PORT}"
+
+    # UI Configuration
+    WINDOW_SIZE = "1000x700"
+    MIN_WINDOW_SIZE = (800, 600)
+
+    # Paths
+    UPLOAD_ENDPOINT = f"{HTTP_SERVER_URL}/upload"
+    MEDIA_BASE = f"{HTTP_SERVER_URL}/media"
+
+    # Audio Settings
+    AUDIO_SAMPLE_RATE = 16000
+    AUDIO_CHANNELS = 1
+    MAX_RECORDING_DURATION = 60  # seconds
+
+    # File size limit from server config
+    MAX_FILE_SIZE = ServerConfig.MAX_FILE_SIZE
+
+    # UI Themes
+    THEMES = {
+        "dark": {
+            "mode": "dark",
+            "primary": "#1f538d",
+            "primary_hover": "#14375e",
+            "success": "#2fa572",
+            "warning": "#ff9f40",
+            "error": "#e74c3c",
+            "text": "#ffffff",
+            "text_secondary": "#b0b3b8",
+            "background": "#212121",
+            "surface": "#2f2f2f",
+            "border": "#404040"
+        },
+        "light": {
+            "mode": "light",
+            "primary": "#1f538d",
+            "primary_hover": "#14375e",
+            "success": "#2fa572",
+            "warning": "#ff9f40",
+            "error": "#e74c3c",
+            "text": "#000000",
+            "text_secondary": "#666666",
+            "background": "#ffffff",
+            "surface": "#f0f0f0",
+            "border": "#cccccc"
+        }
+    }
+
+# Set CustomTkinter appearance
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
+
 def cleanup_temp_files():
+    """Clean up temporary files on application exit"""
     try:
-        temp_dir=tempfile.gettempdir()
-        for file in os.listdir(temp_dir):
-            if file.startswith('media_')or file.startswith('tmp'):
-                try:os.remove(os.path.join(temp_dir,file))
-                except:pass
-    except:pass
-atexit.register(cleanup_temp_files)
-class ImageZoomDialog:
-    def __init__(self,parent,image_path,title="Image Zoom"):
-        self.parent=parent;self.image_path=image_path
-        self.dialog=tk.Toplevel(parent);self.dialog.title(title);self.dialog.configure(bg='black')
-        self.dialog.attributes('-topmost',True)
-        screen_width=self.dialog.winfo_screenwidth();screen_height=self.dialog.winfo_screenheight()
-        width=min(800,screen_width-100);height=min(600,screen_height-100)
-        x=(screen_width-width)//2;y=(screen_height-height)//2
-        self.dialog.geometry(f"{width}x{height}+{x}+{y}")
-        self.image_label=tk.Label(self.dialog,bg='black');self.image_label.pack(expand=True)
-        self._load_zoomed_image()
-        self.dialog.bind('<Button-1>',self._close);self.image_label.bind('<Button-1>',self._close);self.dialog.bind('<Escape>',self._close)
-        self.dialog.transient(parent);self.dialog.grab_set();self.dialog.focus_set()
-    def _load_zoomed_image(self):
-        try:
-            im=Image.open(self.image_path);dialog_width=750;dialog_height=550
-            img_width,img_height=im.size;ratio=min(dialog_width/img_width,dialog_height/img_height)
-            new_width=int(img_width*ratio);new_height=int(img_height*ratio)
-            im_resized=im.resize((new_width,new_height),Image.Resampling.LANCZOS)
-            self.zoom_image=ImageTk.PhotoImage(im_resized)
-            self.image_label.configure(image=self.zoom_image)
-        except Exception as e:self.image_label.configure(text=f"Error loading image: {e}",fg='white',font=('Segoe UI',12))
-    def _close(self,event=None):self.dialog.grab_release();self.dialog.destroy()
-def apply_dark_theme(root):
-    style=ttk.Style()
-    try:style.theme_use('clam')
-    except:pass
-    style.configure('Dark.TFrame',background=COLORS['bg']);style.configure('Dark.TLabel',background=COLORS['bg'],foreground=COLORS['fg'])
-    style.configure('Dark.TButton',background=COLORS['button_bg'],foreground=COLORS['button_fg'],focuscolor='none',borderwidth=1)
-    style.map('Dark.TButton',background=[('active',COLORS['button_active']),('pressed',COLORS['accent'])])
-    style.configure('Accent.TButton',background=COLORS['accent'],foreground='white',focuscolor='none',borderwidth=0)
-    style.map('Accent.TButton',background=[('active',COLORS['accent_hover']),('pressed',COLORS['accent'])])
-    style.configure('Dark.TEntry',background=COLORS['entry_bg'],foreground=COLORS['entry_fg'],insertcolor=COLORS['fg'],selectbackground=COLORS['select_bg'],selectforeground=COLORS['select_fg'],borderwidth=1)
-    root.configure(bg=COLORS['bg'])
-class ModernButton(tk.Button):
-    def __init__(self,parent,text,command=None,style='normal',**kwargs):
-        if style=='accent':bg=COLORS['accent'];fg='white';active_bg=COLORS['accent_hover']
-        else:bg=COLORS['button_bg'];fg=COLORS['button_fg'];active_bg=COLORS['button_active']
-        super().__init__(parent,text=text,command=command,bg=bg,fg=fg,activebackground=active_bg,activeforeground=fg,relief='flat',borderwidth=0,padx=12,pady=8,font=('Segoe UI',9),cursor='hand2',**kwargs)
-        self.bind('<Enter>',lambda e:self.config(bg=active_bg));self.bind('<Leave>',lambda e:self.config(bg=bg))
+        temp_dir = Path(tempfile.gettempdir())
+        for file_path in temp_dir.glob("chatbox_media_*"):
+            try:
+                file_path.unlink()
+                logger.debug(f"Cleaned up temp file: {file_path}")
+            except Exception as e:
+                logger.warning(f"Failed to clean temp file {file_path}: {e}")
+    except Exception as e:
+        logger.error(f"Cleanup error: {e}")
 
-class ChatApp(tk.Tk):
+atexit.register(cleanup_temp_files)
+
+def iso_to_local_time(iso_str: Optional[str]) -> str:
+    """Convert ISO 8601 string to local time string (HH:MM:S) - handles both client and server timestamps"""
+    try:
+        if iso_str:
+            # Remove Z suffix and handle timezone info
+            iso_clean = iso_str.replace('Z', '+00:00')
+
+            # Try parsing as datetime with timezone info
+            if '+' in iso_clean or iso_clean.endswith('Z'):
+                dt = datetime.fromisoformat(iso_clean)
+                if dt.tzinfo is None:
+                    # Assume UTC if no timezone
+                    from datetime import timezone
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone().strftime("%H:%M:%S")
+            else:
+                # Client timestamp - assume it's already local time
+                dt = datetime.fromisoformat(iso_clean)
+                return dt.strftime("%H:%M:%S")
+    except (ValueError, TypeError) as e:
+        logger.warning(f"Time conversion error: {e}")
+    return datetime.now().strftime("%H:%M:%S")
+
+class MessageType:
+    """Message type constants"""
+    TEXT = "text"
+    IMAGE = "image"
+    VOICE = "voice"
+    ANNOUNCEMENT = "announcement"
+    SYSTEM = "system"
+
+class VoiceMessageWidget(ctk.CTkFrame):
+    """Custom widget for voice messages with play/pause functionality"""
+
+    def __init__(self, parent, file_path: str, duration: float = 0, on_play: Optional[Callable] = None):
+        super().__init__(parent)
+
+        self.file_path = file_path
+        self.duration = duration
+        self.on_play = on_play
+        self.is_playing = False
+
+        # Configure grid
+        self.grid_columnconfigure(1, weight=1)
+
+        # Play button
+        self.play_btn = ctk.CTkButton(
+            self,
+            text="▶️",
+            width=40,
+            height=30,
+            command=self.toggle_play,
+            font=ctk.CTkFont(size=16)
+        )
+        self.play_btn.grid(row=0, column=0, padx=(5, 10), pady=5)
+
+        # Waveform visualization (simplified)
+        self.waveform_canvas = tk.Canvas(
+            self,
+            height=30,
+            bg="#2f2f2f",
+            highlightthickness=0
+        )
+        self.waveform_canvas.grid(row=0, column=1, sticky="ew", padx=(0, 10), pady=5)
+
+        # Duration label
+        duration_text = f"{int(duration)}s" if duration > 0 else "Voice"
+        self.duration_label = ctk.CTkLabel(
+            self,
+            text=duration_text,
+            font=ctk.CTkFont(size=12)
+        )
+        self.duration_label.grid(row=0, column=2, padx=(0, 5), pady=5)
+
+        self._draw_waveform()
+
+    def _draw_waveform(self):
+        """Draw a simple waveform visualization"""
+        self.waveform_canvas.delete("all")
+
+        width = self.waveform_canvas.winfo_reqwidth() or 200
+        height = 30
+
+        # Simple waveform bars
+        import random
+        bar_width = 3
+        spacing = 1
+        num_bars = width // (bar_width + spacing)
+
+        for i in range(num_bars):
+            x = i * (bar_width + spacing)
+            bar_height = random.randint(5, height - 5)
+            y1 = (height - bar_height) // 2
+            y2 = y1 + bar_height
+
+            self.waveform_canvas.create_rectangle(
+                x, y1, x + bar_width, y2,
+                fill="#1f538d",
+                outline=""
+            )
+
+    def toggle_play(self):
+        """Toggle play/pause state"""
+        if not AUDIO_PLAYBACK_AVAILABLE:
+            messagebox.showwarning("Audio Unavailable", "Audio playback is not available")
+            return
+
+        if self.is_playing:
+            self.stop_playback()
+        else:
+            self.start_playback()
+
+    def start_playback(self):
+        """Start audio playback"""
+        self.is_playing = True
+        self.play_btn.configure(text="⏸️")
+
+        if self.on_play:
+            self.on_play(self.file_path, self._on_playback_complete)
+
+    def stop_playback(self):
+        """Stop audio playback"""
+        self.is_playing = False
+        self.play_btn.configure(text="▶️")
+
+        if AUDIO_PLAYBACK_AVAILABLE and pygame:
+            pygame.mixer.stop()
+
+    def _on_playback_complete(self):
+        """Called when playback completes"""
+        self.is_playing = False
+        self.play_btn.configure(text="▶️")
+
+class ChatMessage(ctk.CTkFrame):
+    """Individual chat message widget"""
+
+    def __init__(self, parent, username: str, content: str, timestamp: str,
+                 message_type: str = MessageType.TEXT, is_own: bool = False,
+                 message_id: Optional[str] = None, can_delete: bool = False,
+                 media_path: Optional[str] = None):
+        super().__init__(parent, corner_radius=10)
+
+        self.username = username
+        self.content = content
+        self.timestamp = timestamp
+        self.message_type = message_type
+        self.is_own = is_own
+        self.message_id = message_id
+        self.can_delete = can_delete
+        self.media_path = media_path
+
+        # Configure appearance based on message type
+        if self.is_own:
+            self.configure(fg_color="#1f538d")
+        elif message_type == MessageType.SYSTEM:
+            self.configure(fg_color="#2f2f2f")
+        elif message_type == MessageType.ANNOUNCEMENT:
+            self.configure(fg_color="#ff9f40")
+        else:
+            self.configure(fg_color="#404040")
+
+        self._build_message()
+
+        # Bind right-click for deletion if allowed
+        if can_delete:
+            self.bind("<Button-3>", self._show_context_menu)
+
+    def _build_message(self):
+        """Build the message content"""
+        # Header with username and timestamp
+        header_frame = ctk.CTkFrame(self, fg_color="transparent")
+        header_frame.pack(fill="x", padx=10, pady=(10, 5))
+
+        # Username
+        username_color = "#ffffff" if self.is_own else "#b0b3b8"
+        username_label = ctk.CTkLabel(
+            header_frame,
+            text=self.username,
+            font=ctk.CTkFont(weight="bold"),
+            text_color=username_color
+        )
+        username_label.pack(side="left")
+
+        # Timestamp
+        timestamp_label = ctk.CTkLabel(
+            header_frame,
+            text=self.timestamp,
+            font=ctk.CTkFont(size=10),
+            text_color="#888888"
+        )
+        timestamp_label.pack(side="right")
+
+        # Content based on message type
+        content_frame = ctk.CTkFrame(self, fg_color="transparent")
+        content_frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+
+        if self.message_type == MessageType.TEXT:
+            self._build_text_content(content_frame)
+        elif self.message_type == MessageType.IMAGE:
+            self._build_image_content(content_frame)
+        elif self.message_type == MessageType.VOICE:
+            self._build_voice_content(content_frame)
+        else:
+            self._build_text_content(content_frame)
+
+    def _build_text_content(self, parent):
+        """Build text message content"""
+        text_label = ctk.CTkLabel(
+            parent,
+            text=self.content,
+            font=ctk.CTkFont(size=13),
+            wraplength=400,
+            justify="left"
+        )
+        text_label.pack(anchor="w")
+
+    def _build_image_content(self, parent):
+        """Build image message content"""
+        if self.media_path and os.path.exists(self.media_path):
+            try:
+                # Load and resize image
+                image = Image.open(self.media_path)
+                image.thumbnail((300, 300), Image.Resampling.LANCZOS)
+
+                # Create CTk image
+                ctk_image = ctk.CTkImage(
+                    light_image=image,
+                    dark_image=image,
+                    size=image.size
+                )
+
+                # Image button for zoom functionality
+                image_btn = ctk.CTkButton(
+                    parent,
+                    image=ctk_image,
+                    text="",
+                    command=lambda: self._zoom_image(self.media_path),
+                    hover_color="#555555"
+                )
+                image_btn.pack(anchor="w")
+
+                # Bind right-click to image button for deletion if allowed
+                if self.can_delete:
+                    image_btn.bind("<Button-3>", self._show_context_menu)
+
+            except Exception as e:
+                logger.error(f"Error loading image: {e}")
+                error_label = ctk.CTkLabel(
+                    parent,
+                    text=f"❌ Error loading image: {str(e)}",
+                    text_color="#e74c3c"
+                )
+                error_label.pack(anchor="w")
+
+    def _build_voice_content(self, parent):
+        """Build voice message content"""
+        voice_widget = VoiceMessageWidget(
+            parent,
+            file_path=self.media_path or "",
+            on_play=self._play_voice_message
+        )
+        voice_widget.pack(fill="x", anchor="w")
+
+        # Bind right-click to voice widget for deletion if allowed
+        if self.can_delete:
+            voice_widget.bind("<Button-3>", self._show_context_menu)
+
+    def _zoom_image(self, image_path: str):
+        """Open image in zoom dialog"""
+        try:
+            ImageZoomDialog(self, image_path)
+        except Exception as e:
+            logger.error(f"Error opening image zoom: {e}")
+            messagebox.showerror("Error", f"Could not open image: {str(e)}")
+
+    def _play_voice_message(self, file_path: str, on_complete: Callable):
+        """Play voice message"""
+        if not AUDIO_PLAYBACK_AVAILABLE:
+            messagebox.showwarning("Audio Unavailable", "Audio playback is not available")
+            return
+
+        def play_thread():
+            try:
+                if not os.path.exists(file_path) or os.path.getsize(file_path) == 0:
+                    return
+
+                sound = pygame.mixer.Sound(file_path)
+                channel = sound.play()
+
+                if channel:
+                    while channel.get_busy():
+                        time.sleep(0.1)
+
+            except Exception as e:
+                logger.error(f"Audio playback error: {e}")
+            finally:
+                if on_complete:
+                    on_complete()
+
+        threading.Thread(target=play_thread, daemon=True).start()
+
+    def _show_context_menu(self, event):
+        """Show context menu for message deletion"""
+        if not self.can_delete:
+            return
+
+        context_menu = tk.Menu(self, tearoff=0)
+        context_menu.add_command(
+            label="🗑️ Delete Message",
+            command=self._delete_message
+        )
+
+        try:
+            context_menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            context_menu.grab_release()
+
+    def _delete_message(self):
+        """Delete this message"""
+        if messagebox.askyesno("Delete Message", "Delete this message for everyone?"):
+            # Emit delete event through parent
+            parent_app = self._get_parent_app()
+            if parent_app and hasattr(parent_app, '_delete_message'):
+                parent_app._delete_message(self.message_id)
+
+    def _get_parent_app(self):
+        """Get the parent ChatApp instance"""
+        widget = self.master
+        while widget:
+            if isinstance(widget, ChatApp):
+                return widget
+            widget = widget.master
+        return None
+
+class ImageZoomDialog(ctk.CTkToplevel):
+    """Modal dialog for viewing images in full size"""
+
+    def __init__(self, parent, image_path: str):
+        super().__init__(parent)
+
+        self.title("Image Viewer")
+        self.geometry("800x600")
+        self.resizable(True, True)
+
+        # Center the window
+        self.transient(parent)
+        self.grab_set()
+        self.focus()
+
+        try:
+            # Load image
+            image = Image.open(image_path)
+
+            # Calculate size to fit window
+            window_width, window_height = 750, 550
+            img_width, img_height = image.size
+            ratio = min(window_width / img_width, window_height / img_height)
+
+            new_width = int(img_width * ratio)
+            new_height = int(img_height * ratio)
+
+            resized_image = image.resize((new_width, new_height), Image.Resampling.LANCZOS)
+
+            # Create CTk image
+            ctk_image = ctk.CTkImage(
+                light_image=resized_image,
+                dark_image=resized_image,
+                size=(new_width, new_height)
+            )
+
+            # Display image
+            image_label = ctk.CTkLabel(self, image=ctk_image, text="")
+            image_label.pack(expand=True, padx=20, pady=20)
+
+        except Exception as e:
+            logger.error(f"Error loading image in zoom dialog: {e}")
+            error_label = ctk.CTkLabel(
+                self,
+                text=f"Error loading image: {str(e)}",
+                text_color="#e74c3c"
+            )
+            error_label.pack(expand=True)
+
+        # Close on click or escape
+        self.bind("<Button-1>", lambda e: self.destroy())
+        self.bind("<Escape>", lambda e: self.destroy())
+
+class ChatApp(ctk.CTk):
+    """Main chat application window"""
+
     def __init__(self):
         super().__init__()
-        self.title("Encrypted Chat — Modern & Secure")
-        self.geometry("900x700")
-        self.minsize(700, 500)
-        self.configure(bg=COLORS['bg'])
-        apply_dark_theme(self)
-        self.sio = socketio.Client()
-        self.username = None; self.fernet = None; self.syncing_history = False
-        self._pending_system_msgs = []; self._message_sending = False
-        self.is_admin = False; self.is_muted = False
-        self._image_refs = {}; self._temp_files = []
-        self._clickable_media = {}; self._is_playing = False
-        self._recording = False; self._recorded_frames = []; self._record_path = None
-        self._build_login_ui(); self._build_chat_ui()
-        self.sio.on("system", self._on_system)
-        self.sio.on("chat_history", self._on_chat_history)
-        self.sio.on("receive_message", self._on_receive_message)
-        self.sio.on("user_status", self._on_user_status)
-        self.sio.on("message_deleted", self._on_message_deleted)
-        self.sio.on("message_confirmed", self._on_message_confirmed)
+
+        # Window configuration
+        self.title("ChatBox - Secure Encrypted Chat")
+        self.geometry(Config.WINDOW_SIZE)
+        self.minsize(*Config.MIN_WINDOW_SIZE)
+
+        # Application state
+        self.sio = socketio.Client(reconnection_attempts=3, reconnection_delay=5)
+        self.username: Optional[str] = None
+        self.fernet: Optional[Fernet] = None
+        self.is_admin: bool = False
+        self.is_muted: bool = False
+        self.online_users: set = set()  # Track online users
+        self.typing_users: set = set()  # Track users who are typing
+        self.typing_timer: Optional[str] = None  # Timer for stopping typing indicator
+        self.server_config: Dict[str, Any] = {}
+
+        # UI state
+        self.current_screen = "login"
+        self.messages: List[Dict[str, Any]] = []
+        self.message_widgets: Dict[str, ChatMessage] = {}
+        self.temp_files: List[str] = []
+
+        # Recording state
+        self.is_recording = False
+        self.recorded_frames = []
+
+        # Build UI
+        self._setup_styles()
+        self._fetch_server_config()
+        self._build_login_ui()
+        self._build_chat_ui()
+        self._setup_socket_handlers()
+
+        # Show login screen initially
+        self._show_login_screen()
+
+        # Bind close event
+        self.protocol("WM_DELETE_WINDOW", self._on_closing)
+
+    def _setup_styles(self):
+        """Setup application styles and themes"""
+        # This is handled by CustomTkinter's theming system
+        pass
+
+    def _fetch_server_config(self):
+        """Fetch server configuration"""
+        try:
+            response = requests.get(f"{Config.HTTP_SERVER_URL}/config", timeout=5)
+            if response.status_code == 200:
+                self.server_config = response.json()
+                logger.info(f"Server config loaded: {self.server_config}")
+            else:
+                logger.warning(f"Failed to fetch server config: {response.status_code}")
+                # Use defaults
+                self.server_config = {"registration_enabled": True}
+        except Exception as e:
+            logger.warning(f"Could not fetch server config: {e}")
+            # Use defaults
+            self.server_config = {"registration_enabled": True}
 
     def _build_login_ui(self):
-        container=tk.Frame(self,bg=COLORS['bg']);container.pack(expand=True,fill='both')
-        login_frame=tk.Frame(container,bg=COLORS['bg']);login_frame.place(relx=0.5,rely=0.5,anchor='center')
-        title_label=tk.Label(login_frame,text="🔐 Secure Chat",font=('Segoe UI',24,'bold'),bg=COLORS['bg'],fg=COLORS['accent']);title_label.pack(pady=(0,30))
-        subtitle=tk.Label(login_frame,text="Enter your credentials to continue",font=('Segoe UI',11),bg=COLORS['bg'],fg=COLORS['fg']);subtitle.pack(pady=(0,20))
-        user_frame=tk.Frame(login_frame,bg=COLORS['bg']);user_frame.pack(fill='x',pady=8)
-        tk.Label(user_frame,text="Username",font=('Segoe UI',10,'bold'),bg=COLORS['bg'],fg=COLORS['fg']).pack(anchor='w')
-        self.username_var=tk.StringVar()
-        username_entry=tk.Entry(user_frame,textvariable=self.username_var,font=('Segoe UI',11),width=25,bg=COLORS['entry_bg'],fg=COLORS['entry_fg'],insertbackground=COLORS['fg'],selectbackground=COLORS['select_bg'],relief='solid',borderwidth=1);username_entry.pack(fill='x',pady=(5,0))
-        pass_frame=tk.Frame(login_frame,bg=COLORS['bg']);pass_frame.pack(fill='x',pady=8)
-        tk.Label(pass_frame,text="Password",font=('Segoe UI',10,'bold'),bg=COLORS['bg'],fg=COLORS['fg']).pack(anchor='w')
-        self.password_var=tk.StringVar()
-        password_entry=tk.Entry(pass_frame,textvariable=self.password_var,show="*",font=('Segoe UI',11),width=25,bg=COLORS['entry_bg'],fg=COLORS['entry_fg'],insertbackground=COLORS['fg'],selectbackground=COLORS['select_bg'],relief='solid',borderwidth=1);password_entry.pack(fill='x',pady=(5,0))
-        password_entry.bind('<Return>',lambda e:self._on_login())
-        self.login_status=tk.Label(login_frame,text="",font=('Segoe UI',9),bg=COLORS['bg'],fg=COLORS['error']);self.login_status.pack(pady=10)
-        ModernButton(login_frame,"Login",command=self._on_login,style='accent',width=20).pack(pady=(10,0))
-        self.login_frame=container
+        """Build the login interface"""
+        self.login_frame = ctk.CTkFrame(self)
+
+        # Main container
+        login_container = ctk.CTkFrame(self.login_frame)
+        login_container.place(relx=0.5, rely=0.5, anchor="center")
+
+        # Title
+        title_label = ctk.CTkLabel(
+            login_container,
+            text="🔐 ChatBox",
+            font=ctk.CTkFont(size=32, weight="bold")
+        )
+        title_label.pack(pady=(30, 10))
+
+        # Subtitle
+        subtitle_label = ctk.CTkLabel(
+            login_container,
+            text="Secure End-to-End Encrypted Chat",
+            font=ctk.CTkFont(size=14),
+            text_color="#b0b3b8"
+        )
+        subtitle_label.pack(pady=(0, 30))
+
+        # Username field
+        username_label = ctk.CTkLabel(
+            login_container,
+            text="Username:",
+            font=ctk.CTkFont(weight="bold")
+        )
+        username_label.pack(anchor="w", padx=20)
+
+        self.username_entry = ctk.CTkEntry(
+            login_container,
+            placeholder_text="Enter your username",
+            width=300,
+            height=40,
+            font=ctk.CTkFont(size=14)
+        )
+        self.username_entry.pack(pady=(5, 15), padx=20)
+
+        # Password field
+        password_label = ctk.CTkLabel(
+            login_container,
+            text="Password:",
+            font=ctk.CTkFont(weight="bold")
+        )
+        password_label.pack(anchor="w", padx=20)
+
+        self.password_entry = ctk.CTkEntry(
+            login_container,
+            placeholder_text="Enter your password",
+            show="*",
+            width=300,
+            height=40,
+            font=ctk.CTkFont(size=14)
+        )
+        self.password_entry.pack(pady=(5, 20), padx=20)
+
+        # Buttons
+        button_frame = ctk.CTkFrame(login_container, fg_color="transparent")
+        button_frame.pack(pady=10)
+
+        self.login_btn = ctk.CTkButton(
+            button_frame,
+            text="Login",
+            command=self._login,
+            width=140,
+            height=40,
+            font=ctk.CTkFont(size=14, weight="bold")
+        )
+        self.login_btn.pack(side="left", padx=(0, 10))
+
+        # Only show register button if registration is enabled
+        if self.server_config.get("registration_enabled", True):
+            self.register_btn = ctk.CTkButton(
+                button_frame,
+                text="Register",
+                command=self._register_user,
+                width=140,
+                height=40,
+                font=ctk.CTkFont(size=14),
+                fg_color="transparent",
+                border_width=2
+            )
+            self.register_btn.pack(side="left")
+        else:
+            self.register_btn = None
+
+        # Status label
+        self.status_label = ctk.CTkLabel(
+            login_container,
+            text="",
+            font=ctk.CTkFont(size=12)
+        )
+        self.status_label.pack(pady=(20, 30))
+
+        # Bind Enter key
+        self.username_entry.bind("<Return>", lambda e: self._login())
+        self.password_entry.bind("<Return>", lambda e: self._login())
 
     def _build_chat_ui(self):
-        main_frame=tk.Frame(self,bg=COLORS['bg'])
-        header=tk.Frame(main_frame,bg=COLORS['accent'],height=50);header.pack(fill='x');header.pack_propagate(False)
-        tk.Label(header,text="🔐 Encrypted Chat",font=('Segoe UI',14,'bold'),bg=COLORS['accent'],fg='white').pack(side='left',padx=15,pady=15)
-        chat_container=tk.Frame(main_frame,bg=COLORS['bg']);chat_container.pack(fill='both',expand=True,padx=15,pady=15)
-        self.chat_area=scrolledtext.ScrolledText(chat_container,wrap=tk.WORD,state=tk.DISABLED,font=('Segoe UI',11),bg=COLORS['bg'],fg=COLORS['fg'],insertbackground=COLORS['fg'],selectbackground=COLORS['select_bg'],selectforeground=COLORS['select_fg'],relief='solid',borderwidth=1);self.chat_area.pack(fill='both',expand=True)
-        self.chat_area.tag_configure("you",foreground=COLORS['you_color'],font=('Segoe UI',11,'bold'));self.chat_area.tag_configure("other",foreground=COLORS['other_color'],font=('Segoe UI',11,'bold'));self.chat_area.tag_configure("system",foreground=COLORS['system_color'],font=('Segoe UI',10,'italic'));self.chat_area.tag_configure("announcement",foreground=COLORS['admin_color'],font=('Segoe UI',12,'bold'))
-        input_frame=tk.Frame(main_frame,bg=COLORS['bg']);input_frame.pack(fill='x',padx=15,pady=(0,15))
-        self.admin_info=tk.Label(input_frame,text="👑 Admin commands: /announce <msg>, /mute <user>, /unmute <user>, /help",bg=COLORS['bg'],fg=COLORS['accent'],font=('Segoe UI',9))
-        media_frame=tk.Frame(input_frame,bg=COLORS['bg']);media_frame.pack(fill='x',pady=(0,10))
-        ModernButton(media_frame,"📷 Image",command=self._on_upload_image).pack(side='left',padx=(0,5))
-        self.record_btn=ModernButton(media_frame,"🎤 Record",command=self._on_toggle_record);self.record_btn.pack(side='left',padx=5)
-        msg_frame=tk.Frame(input_frame,bg=COLORS['bg']);msg_frame.pack(fill='x')
-        self.input_text=tk.Text(msg_frame,height=3,font=('Segoe UI',11),bg=COLORS['entry_bg'],fg=COLORS['entry_fg'],insertbackground=COLORS['fg'],selectbackground=COLORS['select_bg'],selectforeground=COLORS['select_fg'],relief='solid',borderwidth=1,wrap='word');self.input_text.pack(side='left',fill='both',expand=True,padx=(0,10))
-        self.input_text.bind("<Return>",self._on_enter);self.input_text.bind("<Control-Return>",self._on_ctrl_enter)
-        ModernButton(msg_frame,"Send",command=self._send_text_message,style='accent').pack(side='right')
-        self.chat_frame=main_frame
-        self.chat_area.bind("<Button-1>", self._on_chat_area_click)
+        """Build the main chat interface"""
+        self.chat_frame = ctk.CTkFrame(self)
 
-    def _on_login(self):
-        u=self.username_var.get().strip();p=self.password_var.get()
-        if not u or not p:self.login_status.config(text="Please enter both username and password");return
-        self.login_status.config(text="Connecting...",fg=COLORS['info'])
-        threading.Thread(target=self._login_worker,args=(u,p),daemon=True).start()
+        # Header
+        header_frame = ctk.CTkFrame(self.chat_frame, height=60)
+        header_frame.pack(fill="x", padx=10, pady=(10, 0))
+        header_frame.pack_propagate(False)
 
-    def _login_worker(self,username,password):
-        try:r=requests.post(f"{HTTP_SERVER_URL}/login",json={"username":username,"password":password},timeout=8)
-        except Exception as e:self.after(0,lambda:self.login_status.config(text=f"Cannot reach server: {str(e)}",fg=COLORS['error']));return
-        if not r.ok:
-            try:data=r.json();err=data.get("error","Login failed")
-            except Exception:err="Login failed"
-            self.after(0,lambda:self.login_status.config(text=err,fg=COLORS['error']));return
-        data=r.json()
-        if not data.get("success"):self.after(0,lambda:self.login_status.config(text=data.get("error","Login failed"),fg=COLORS['error']));return
-        try:
-            key=data["fernet_key"];self.fernet=Fernet(key.encode())
-            self.is_admin=data.get("is_admin",False);self.is_muted=data.get("is_muted",False)
-        except Exception:self.after(0,lambda:self.login_status.config(text="Invalid encryption key from server",fg=COLORS['error']));return
-        self.username=username;print(f"[LOGIN] User logged in - Admin: {self.is_admin}, Muted: {self.is_muted}")
-        self.after(0,self._on_login_success,key)
+        # Title and user info
+        title_label = ctk.CTkLabel(
+            header_frame,
+            text="🔐 ChatBox",
+            font=ctk.CTkFont(size=20, weight="bold")
+        )
+        title_label.pack(side="left", padx=20, pady=15)
 
-    def _on_login_success(self, key):
+        self.user_info_label = ctk.CTkLabel(
+            header_frame,
+            text="",
+            font=ctk.CTkFont(size=12)
+        )
+        self.user_info_label.pack(side="left", padx=(20, 0), pady=15)
+
+        # Online users label
+        self.online_users_label = ctk.CTkLabel(
+            header_frame,
+            text="👥 Online: Loading...",
+            font=ctk.CTkFont(size=11),
+            text_color="#888888"
+        )
+        self.online_users_label.pack(side="left", padx=(30, 0), pady=15)
+
+        # Logout button
+        self.logout_btn = ctk.CTkButton(
+            header_frame,
+            text="Logout",
+            command=self._logout,
+            width=80,
+            height=30,
+            font=ctk.CTkFont(size=12)
+        )
+        self.logout_btn.pack(side="right", padx=20, pady=15)
+
+        # Chat area
+        chat_container = ctk.CTkFrame(self.chat_frame)
+        chat_container.pack(fill="both", expand=True, padx=10, pady=10)
+
+        # Scrollable frame for messages
+        self.chat_scroll = ctk.CTkScrollableFrame(chat_container)
+        self.chat_scroll.pack(fill="both", expand=True, padx=10, pady=10)
+
+        # Typing indicator
+        self.typing_label = ctk.CTkLabel(
+            chat_container,
+            text="",
+            font=ctk.CTkFont(size=11, slant="italic"),
+            text_color="#888888",
+            anchor="w"
+        )
+        self.typing_label.pack(fill="x", padx=20, pady=(0, 5))
+
+        # Input area
+        input_frame = ctk.CTkFrame(self.chat_frame)
+        input_frame.pack(fill="x", padx=10, pady=(0, 10))
+
+        # Media buttons
+        media_frame = ctk.CTkFrame(input_frame, fg_color="transparent")
+        media_frame.pack(fill="x", padx=10, pady=(10, 5))
+
+        self.image_btn = ctk.CTkButton(
+            media_frame,
+            text="📷 Image",
+            command=self._upload_image,
+            width=100,
+            height=30,
+            font=ctk.CTkFont(size=12)
+        )
+        self.image_btn.pack(side="left", padx=(0, 10))
+
+        self.voice_btn = ctk.CTkButton(
+            media_frame,
+            text="🎤 Record",
+            command=self._toggle_recording,
+            width=100,
+            height=30,
+            font=ctk.CTkFont(size=12)
+        )
+        self.voice_btn.pack(side="left")
+
+        if not AUDIO_RECORDING_AVAILABLE:
+            self.voice_btn.configure(state="disabled", text="🎤 N/A")
+
+        # Text input
+        text_frame = ctk.CTkFrame(input_frame, fg_color="transparent")
+        text_frame.pack(fill="x", padx=10, pady=(0, 10))
+
+        self.message_entry = ctk.CTkTextbox(
+            text_frame,
+            height=80,
+            font=ctk.CTkFont(size=14)
+        )
+        self.message_entry.pack(side="left", fill="both", expand=True, padx=(0, 10))
+
+        self.send_btn = ctk.CTkButton(
+            text_frame,
+            text="Send",
+            command=self._send_message,
+            width=80,
+            height=80,
+            font=ctk.CTkFont(size=14, weight="bold")
+        )
+        self.send_btn.pack(side="right")
+
+        # Bind Enter key (Ctrl+Enter for new line)
+        self.message_entry.bind("<Return>", self._on_enter_key)
+        self.message_entry.bind("<Control-Return>", lambda e: self.message_entry.insert("insert", "\n"))
+
+        # Bind typing detection
+        self.message_entry.bind("<KeyPress>", self._on_key_press)
+        self.message_entry.bind("<KeyRelease>", self._on_key_release)
+
+    def _setup_socket_handlers(self):
+        """Setup Socket.IO event handlers"""
+        self.sio.on("system", self._on_system_message)
+        # Chat history feature removed - no longer handling chat_history events
+        self.sio.on("receive_message", self._on_receive_message)
+        self.sio.on("user_status", self._on_user_status)
+        self.sio.on("typing_status", self._on_typing_status)
+        self.sio.on("message_deleted", self._on_message_deleted)
+        self.sio.on("message_confirmed", self._on_message_confirmed)
+        self.sio.on("connect", self._on_socket_connect)
+        self.sio.on("disconnect", self._on_socket_disconnect)
+        self.sio.on("connect_error", self._on_socket_connect_error)
+
+    def _show_login_screen(self):
+        """Show the login screen"""
+        if hasattr(self, 'chat_frame'):
+            self.chat_frame.pack_forget()
+        self.login_frame.pack(fill="both", expand=True)
+        self.username_entry.focus()
+
+        # Ensure password field is masked
+        self.password_entry.configure(show="*")
+
+    def _show_chat_screen(self):
+        """Show the main chat screen"""
         self.login_frame.pack_forget()
-        self.chat_frame.pack(fill='both', expand=True)
+        self.chat_frame.pack(fill="both", expand=True)
+        self.message_entry.focus()
+
+        # Update user info
+        user_text = f"👤 {self.username}"
         if self.is_admin:
-            self.title("Encrypted Chat — Admin Mode")
-            self.admin_info.pack(fill='x', pady=(0, 5))
-        else:
-            self.title("Encrypted Chat — Modern & Secure")
-            self.admin_info.pack_forget()
-        self.syncing_history = True
-        self._pending_system_msgs = []
-        threading.Thread(target=self._connect_socket, args=(key,), daemon=True).start()
+            user_text += " (Admin)"
+        if self.is_muted:
+            user_text += " (Muted)"
 
-    def _on_user_status(self, data):
-        old_admin = self.is_admin
-        self.is_admin = data.get('is_admin', False)
-        self.is_muted = data.get('is_muted', False)
-        print(f"[STATUS] User status updated - Admin: {self.is_admin}, Muted: {self.is_muted}")
-        if self.is_admin != old_admin:
-            if self.is_admin:
-                self.title("Encrypted Chat — Admin Mode")
-                self.admin_info.pack(fill='x', pady=(0, 5))
+        self.user_info_label.configure(text=user_text)
+
+    def _login(self):
+        """Handle login attempt"""
+        username = self.username_entry.get().strip()
+        password = self.password_entry.get()
+
+        if not username or not password:
+            self._show_status("Please enter both username and password", "error")
+            return
+
+        self._show_status("Logging in...", "info")
+        self.login_btn.configure(state="disabled")
+
+        threading.Thread(target=self._do_login, args=(username, password), daemon=True).start()
+
+    def _do_login(self, username: str, password: str):
+        """Perform login in background thread"""
+        try:
+            response = requests.post(
+                f"{Config.HTTP_SERVER_URL}/login",
+                json={"username": username, "password": password},
+                timeout=10
+            )
+
+            if response.status_code == 200:
+                data = response.json()
+
+                if "fernet_key" not in data:
+                    self.after(0, lambda: self._show_status("Invalid server response", "error"))
+                    self.after(0, lambda: self.login_btn.configure(state="normal"))
+                    return
+
+                self.username = username
+                self.fernet_key = data["fernet_key"]
+                self.fernet = Fernet(self.fernet_key.encode())
+                self.is_admin = data.get("is_admin", False)
+                self.is_muted = data.get("is_muted", False)
+
+                self.after(0, self._on_login_success)
             else:
-                self.title("Encrypted Chat — Modern & Secure")
-                self.admin_info.pack_forget()
+                try:
+                    error_msg = response.json().get("error", "Login failed")
+                except:
+                    error_msg = f"Login failed (HTTP {response.status_code})"
 
-    def _connect_socket(self, key):
-        try:
-            self.sio.connect(WS_SERVER_URL, wait_timeout=5)
-            self.sio.emit("auth", {"username": self.username, "fernet_key": key})
+                self.after(0, lambda: self._show_status(error_msg, "error"))
+                self.after(0, lambda: self.login_btn.configure(state="normal"))
+
+        except requests.exceptions.RequestException as e:
+            self.after(0, lambda: self._show_status(f"Connection error: {e}", "error"))
+            self.after(0, lambda: self.login_btn.configure(state="normal"))
         except Exception as e:
-            self._append_chat("System", f"Failed to connect to server: {e}", tag="system")
+            logger.error(f"Login error: {e}")
+            self.after(0, lambda: self._show_status(f"Login error: {e}", "error"))
+            self.after(0, lambda: self.login_btn.configure(state="normal"))
 
-    def _on_system(self, data):
-        msg = data.get("message", "")
-        if self.syncing_history:
-            self._pending_system_msgs.append(msg)
-        else:
-            self._append_chat("System", msg, tag="system")
+    def _register_user(self):
+        """Handle registration attempt"""
+        username = self.username_entry.get().strip()
+        password = self.password_entry.get()
 
-    def _on_chat_history(self, messages):
-        def _process():
-            for m in messages:
-                try: decrypted = self.fernet.decrypt(m["message"].encode()).decode()
-                except Exception: decrypted = "[decryption failed]"
-                self._display_message(m['username'], decrypted, m)
-            self.syncing_history = False
-            for s in self._pending_system_msgs: self._append_chat("System", s, tag="system")
-            self._pending_system_msgs = []
-        self.after(0, _process)
+        if not username or not password:
+            self._show_status("Please enter both username and password", "error")
+            return
 
-    def _on_receive_message(self, data):
-        def _process():
-            try: decrypted = self.fernet.decrypt(data["message"].encode()).decode()
-            except Exception: decrypted = "[decryption failed]"
-            self._display_message(data['username'], decrypted, data)
-        self.after(0, _process)
+        if len(password) < 8:
+            self._show_status("Password must be at least 8 characters", "error")
+            return
 
-    def _display_message(self, who, decrypted_msg, msg_data):
-        ts = iso_to_time(msg_data.get("timestamp"))
-        mtype = msg_data.get("type", "text")
-        media_filename = msg_data.get("media_filename")
-        message_id = msg_data.get("id")
-        can_delete = msg_data.get("can_delete", False)
-        tag = "you" if who == self.username else "other"
-        if mtype == "announcement":
-            tag = "announcement"
-            who = "📢 ANNOUNCEMENT"
-        if mtype in ("image", "voice") and media_filename:
-            full_url = f"{MEDIA_BASE}/{media_filename}"
-            threading.Thread(target=self._download_media_and_display, args=(full_url, who, ts, mtype, message_id, can_delete), daemon=True).start()
-        else:
-            self._append_chat(who, decrypted_msg, tag=tag, ts=ts, message_id=message_id, can_delete=can_delete)
+        self._show_status("Registering...", "info")
+        if self.register_btn:
+            self.register_btn.configure(state="disabled")
 
-    def _download_media_and_display(self, url, who, ts, mtype, message_id, can_delete):
+        threading.Thread(target=self._do_register, args=(username, password), daemon=True).start()
+
+    def _do_register(self, username: str, password: str):
+        """Perform registration in background thread"""
         try:
-            r = requests.get(url, stream=True, timeout=15, headers={'User-Agent': 'ChatApp/1.0', 'Accept': '*/*'})
-            if r.status_code == 200:
-                ext = os.path.splitext(os.path.basename(url))[1] or (".wav" if mtype == "voice" else ".bin")
-                data = r.content
-                if len(data) == 0: raise Exception("Downloaded file is empty")
-                local_path = save_bytes_to_temp("media_", ext, data)
-                self._temp_files.append(local_path)
-                def _update_ui():
-                    if mtype == "image": self._display_image(local_path, who, ts, message_id, can_delete)
-                    elif mtype == "voice": self._display_voice_message(local_path, who, ts, message_id, can_delete)
-                self.after(0, _update_ui)
+            response = requests.post(
+                f"{Config.HTTP_SERVER_URL}/register",
+                json={"username": username, "password": password},
+                timeout=10
+            )
+
+            if response.status_code == 201:
+                self.after(0, lambda: self._show_status("Registration successful! Please login.", "success"))
             else:
-                self.after(0, lambda: self._append_chat("System", f"❌ Failed to download media: HTTP {r.status_code}", tag="system"))
+                try:
+                    error_msg = response.json().get("error", "Registration failed")
+                except:
+                    error_msg = f"Registration failed (HTTP {response.status_code})"
+
+                self.after(0, lambda: self._show_status(error_msg, "error"))
+
+            if self.register_btn:
+                self.after(0, lambda: self.register_btn.configure(state="normal"))
+
+        except requests.exceptions.RequestException as e:
+            self.after(0, lambda: self._show_status(f"Connection error: {e}", "error"))
+            if self.register_btn:
+                self.after(0, lambda: self.register_btn.configure(state="normal"))
         except Exception as e:
-            self.after(0, lambda: self._append_chat("System", f"❌ Media download error: {e}", tag="system"))
+            logger.error(f"Registration error: {e}")
+            self.after(0, lambda: self._show_status(f"Registration error: {e}", "error"))
+            if self.register_btn:
+                self.after(0, lambda: self.register_btn.configure(state="normal"))
 
-    def _on_chat_area_click(self, event):
+    def _show_status(self, message: str, status_type: str = "info"):
+        """Show status message with appropriate color"""
+        colors = {
+            "info": "#3498db",
+            "success": "#2fa572",
+            "error": "#e74c3c",
+            "warning": "#ff9f40"
+        }
+
+        color = colors.get(status_type, "#ffffff")
+        self.status_label.configure(text=message, text_color=color)
+
+    def _on_login_success(self):
+        """Handle successful login"""
+        # Show connecting status
+        self._show_status("Connecting to chat server...", "info")
+
+        # Set a timeout for connection attempt
+        self._connection_timeout_id = self.after(15000, self._on_connection_timeout)
+
+        # Connect in background thread to avoid UI freezing
+        threading.Thread(target=self._connect_to_server, daemon=True).start()
+
+    def _on_connection_timeout(self):
+        """Handle connection timeout"""
+        logger.warning("Connection attempt timed out")
+        self._show_status("Connection timed out. Please try again.", "error")
+        self.login_btn.configure(state="normal")
+        # Don't call _logout_user here since we might not be connected
+
+    def _connect_to_server(self):
+        """Connect to server in background thread"""
         try:
-            index = self.chat_area.index(f"@{event.x},{event.y}")
-            tags = self.chat_area.tag_names(index)
-            for tag in tags:
-                if tag in self._clickable_media:
-                    media_info = self._clickable_media[tag]
-                    media_type = media_info['type']
-                    path = media_info['path']
-                    if media_type == 'image':
-                        self._zoom_image(path)
-                        return
-                    elif media_type == 'voice':
-                        if self._is_playing: return
-                        self._is_playing = True
-                        self.chat_area.tag_configure(tag, foreground=COLORS['system_color'], underline=False)
-                        def on_complete():
-                            self._is_playing = False
-                            try: self.chat_area.tag_configure(tag, foreground=COLORS['accent'], underline=True)
-                            except tk.TclError: pass
-                        self._play_audio_safe(path, on_complete=on_complete)
-                        return
-        except Exception: pass
+            # Connect with timeout
+            self.sio.connect(Config.WS_SERVER_URL, wait_timeout=10)
 
-    def _display_image(self, local_path, who, ts, message_id=None, can_delete=False):
+            # Cancel connection timeout and proceed
+            self.after(0, self._cancel_connection_timeout)
+            self.after(0, self._on_socket_connected)
+
+        except Exception as e:
+            logger.error(f"Socket connection error: {e}")
+            # Cancel timeout and update UI on main thread
+            self.after(0, self._cancel_connection_timeout)
+            self.after(0, lambda: self._show_status("Failed to connect to chat server. Please try again.", "error"))
+            self.after(0, lambda: self.login_btn.configure(state="normal"))
+            self.after(0, self._logout_user)
+
+    def _cancel_connection_timeout(self):
+        """Cancel the connection timeout"""
+        if hasattr(self, '_connection_timeout_id'):
+            self.after_cancel(self._connection_timeout_id)
+
+    def _on_socket_connected(self):
+        """Handle successful socket connection (called on main thread)"""
         try:
-            im = Image.open(local_path); im.thumbnail((300, 300), Image.Resampling.LANCZOS)
-            tkimg = ImageTk.PhotoImage(im)
-            unique_key = f"img_{message_id or str(uuid.uuid4())}"; self._image_refs[unique_key] = tkimg
-            self.chat_area.config(state=tk.NORMAL)
-            img_tag = f"clickable_{unique_key}"
-            self._clickable_media[img_tag] = {'type': 'image', 'path': local_path}
-            message_body = tk.Frame(self.chat_area, bg=COLORS['bg'])
-            tk.Label(message_body, text=f"[{ts}] {who}:\n", fg=COLORS['you_color'] if who == self.username else COLORS['other_color'], bg=COLORS['bg'], font=('Segoe UI', 11, 'bold')).pack(anchor='w')
-            img_label = tk.Label(message_body, image=tkimg, bg=COLORS['bg'], cursor="hand2"); img_label.pack()
-            img_label.bind("<Button-1>", lambda e, p=local_path: self._zoom_image(p))
-            self.chat_area.window_create(tk.END, window=message_body)
-            self.chat_area.insert(tk.END, '\n\n')
-            if can_delete and message_id:
-                msg_tag = f"msg_{message_id}"
-                self.chat_area.tag_add(msg_tag, message_body, f"{message_body}.+1c") # Incorrect usage
-                self.chat_area.tag_bind(msg_tag, "<Button-3>", lambda e, mid=message_id: self._show_delete_menu(e, mid))
-            self.chat_area.config(state=tk.DISABLED); self.chat_area.yview(tk.END)
-        except Exception as e: self._append_chat("System", f"❌ Error displaying image: {e}", tag="system")
+            self.sio.emit("auth", {"username": self.username, "fernet_key": self.fernet_key})
+            self._show_chat_screen()
+        except Exception as e:
+            logger.error(f"Auth error: {e}")
+            self._show_status("Authentication failed. Please try again.", "error")
+            self.login_btn.configure(state="normal")
+            self._logout_user()
 
-    def _display_voice_message(self, local_path, who, ts, message_id=None, can_delete=False):
-        self._append_chat(who, "🎤 [Play Voice Message]", ts=ts, message_id=message_id, can_delete=can_delete)
-        # This is simplified. Needs proper implementation later.
+    def _logout(self):
+        """Handle logout"""
+        # Stop health check
+        self._stop_health_check()
 
-    def _show_delete_menu(self, event, message_id):
-        context_menu=tk.Menu(self,tearoff=0,bg=COLORS['bg'],fg=COLORS['fg'],activebackground=COLORS['accent'],activeforeground='white')
-        context_menu.add_command(label="🗑️ Delete Message",command=lambda:self._confirm_delete_message(message_id))
-        context_menu.tk_popup(event.x_root,event.y_root)
+        if self.sio.connected:
+            self.sio.disconnect()
 
-    def _confirm_delete_message(self, message_id):
-        if messagebox.askyesno("Delete Message","Are you sure you want to delete this message?",icon='warning'):
-            self._delete_message(message_id)
+        # Clear state
+        self.username = None
+        self.fernet = None
+        self.is_admin = False
+        self.is_muted = False
+        self.online_users.clear()
+        self.typing_users.clear()
+        if self.typing_timer:
+            self.after_cancel(self.typing_timer)
+            self.typing_timer = None
+        self.messages.clear()
+        self.message_widgets.clear()
 
-    def _play_audio_safe(self, path, on_complete):
-        def _play_thread():
-            try:
-                if not os.path.exists(path)or os.path.getsize(path)==0:self.after(0,on_complete);return
-                if AUDIO_BACKEND!='pygame':self.after(0,on_complete);return
-                pygame.mixer.stop();sound=pygame.mixer.Sound(path);channel=sound.play()
-                if not channel:raise pygame.error("Failed to get audio channel")
-                while channel.get_busy():time.sleep(0.1)
-            except Exception: pass
-            finally: self.after(0, on_complete)
-        threading.Thread(target=_play_thread, daemon=True).start()
+        # Clear chat area
+        for widget in self.chat_scroll.winfo_children():
+            widget.destroy()
 
-    def _on_upload_image(self):
-        fpath = filedialog.askopenfilename(filetypes=[("Images", "*.png *.jpg *.jpeg *.gif")])
-        if not fpath: return
-        threading.Thread(target=self._upload_and_send_media, args=(fpath, "image"), daemon=True).start()
+        # Clear form
+        self.username_entry.delete(0, "end")
+        self.password_entry.delete(0, "end")
+        self.password_entry.configure(show="*")  # Ensure password masking is restored
+        self.status_label.configure(text="")
+        self.login_btn.configure(state="normal")
+        if self.register_btn:
+            self.register_btn.configure(state="normal")
 
-    def _delete_message(self, message_id):
+        self._show_login_screen()
+
+    def _logout_user(self):
+        """Clear user session without disconnecting socket (for disconnect handler)"""
+        # Clear state
+        self.username = None
+        self.fernet = None
+        self.fernet_key = None
+        self.is_admin = False
+        self.is_muted = False
+        self.online_users.clear()
+        self.typing_users.clear()
+        if self.typing_timer:
+            self.after_cancel(self.typing_timer)
+            self.typing_timer = None
+        self.messages.clear()
+        self.message_widgets.clear()
+
+        # Clear chat area
+        for widget in self.chat_scroll.winfo_children():
+            widget.destroy()
+
+        # Clear form
+        self.username_entry.delete(0, "end")
+        self.password_entry.delete(0, "end")
+        self.status_label.configure(text="")
+        self.login_btn.configure(state="normal")
+        if self.register_btn:
+            self.register_btn.configure(state="normal")
+
+        self._show_login_screen()
+
+    def _start_health_check(self):
+        """Start periodic connection health check"""
+        self._health_check_after_id = self.after(30000, self._check_connection_health)  # Check every 30 seconds
+
+    def _check_connection_health(self):
+        """Check if connection is still healthy"""
+        try:
+            if not self.sio.connected:
+                logger.warning("Health check: Socket not connected")
+                self._on_socket_disconnect()
+                return
+
+            # Schedule next check
+            self._health_check_after_id = self.after(30000, self._check_connection_health)
+        except Exception as e:
+            logger.error(f"Health check error: {e}")
+            self._on_socket_disconnect()
+
+    def _stop_health_check(self):
+        """Stop the health check"""
+        if hasattr(self, '_health_check_after_id'):
+            self.after_cancel(self._health_check_after_id)
+
+    def _on_enter_key(self, event):
+        """Handle Enter key in message entry"""
+        # Check if Shift is held for multiline
+        if event.state & 0x1:  # Shift key
+            return  # Allow default behavior (new line)
+        else:
+            self._send_message()
+            return "break"  # Prevent default behavior
+
+    def _send_message(self):
+        """Send a text message"""
+        message = self.message_entry.get("1.0", "end-1c").strip()
+        if not message:
+            return
+
+        self.message_entry.delete("1.0", "end")
+
+        # Stop typing indicator when sending message
+        self._send_typing_status(False)
+
+        try:
+            encrypted = self.fernet.encrypt(message.encode()).decode()
+            temp_id = str(uuid.uuid4())
+
+            self.sio.emit("send_message", {
+                "username": self.username,
+                "message": encrypted,
+                "type": MessageType.TEXT,
+                "temp_id": temp_id,
+                "client_timestamp": datetime.now().isoformat()
+            })
+
+            # Don't show immediately - wait for server confirmation to avoid duplicates
+
+        except Exception as e:
+            logger.error(f"Failed to send message: {e}")
+            self._show_system_message(f"❌ Failed to send message: {e}")
+
+    def _upload_image(self):
+        """Handle image upload"""
+        file_path = filedialog.askopenfilename(
+            title="Select Image",
+            filetypes=[
+                ("Images", "*.png *.jpg *.jpeg *.gif *.bmp *.webp"),
+                ("All Files", "*.*")
+            ]
+        )
+
+        if file_path:
+            threading.Thread(target=self._do_upload_media, args=(file_path, MessageType.IMAGE), daemon=True).start()
+
+    def _toggle_recording(self):
+        """Toggle voice recording"""
+        if not AUDIO_RECORDING_AVAILABLE:
+            messagebox.showwarning("Audio Unavailable", "Audio recording is not available")
+            return
+
+        if self.is_recording:
+            self._stop_recording()
+        else:
+            self._start_recording()
+
+    def _start_recording(self):
+        """Start voice recording"""
+        self.is_recording = True
+        self.recorded_frames = []
+        self.voice_btn.configure(text="⏹ Stop", fg_color="#e74c3c")
+
+        threading.Thread(target=self._record_audio, daemon=True).start()
+
+    def _stop_recording(self):
+        """Stop voice recording"""
+        self.is_recording = False
+        self.voice_btn.configure(text="🎤 Record", fg_color="#1f538d")
+
+    def _record_audio(self):
+        """Record audio in background thread"""
+        try:
+            temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
+            temp_path = temp_file.name
+            temp_file.close()
+
+            with sf.SoundFile(temp_path, mode='w', samplerate=Config.AUDIO_SAMPLE_RATE,
+                            channels=Config.AUDIO_CHANNELS, subtype='PCM_16') as file:
+
+                def callback(indata, frames, time, status):
+                    if not self.is_recording:
+                        raise sd.CallbackStop()
+                    file.write(indata)
+
+                with sd.InputStream(samplerate=Config.AUDIO_SAMPLE_RATE,
+                                  channels=Config.AUDIO_CHANNELS, callback=callback):
+
+                    start_time = time.time()
+                    while self.is_recording and (time.time() - start_time) < Config.MAX_RECORDING_DURATION:
+                        sd.sleep(100)
+
+            if os.path.getsize(temp_path) > 0:
+                self.after(0, lambda: self._do_upload_media(temp_path, MessageType.VOICE))
+            else:
+                os.unlink(temp_path)
+
+        except Exception as e:
+            logger.error(f"Recording error: {e}")
+            self.after(0, lambda: self._show_system_message(f"❌ Recording error: {e}"))
+        finally:
+            self.after(0, self._stop_recording)
+
+    def _do_upload_media(self, file_path: str, media_type: str):
+        """Upload media file to server"""
+        try:
+            with open(file_path, "rb") as f:
+                files = {"file": (os.path.basename(file_path), f)}
+                response = requests.post(Config.UPLOAD_ENDPOINT, files=files, timeout=30)
+
+            if response.status_code == 200:
+                data = response.json()
+
+                if not data.get("success"):
+                    raise Exception(data.get('error', 'Unknown upload error'))
+
+                filename = data["filename"]
+                temp_id = str(uuid.uuid4())
+
+                # Encrypt filename
+                encrypted = self.fernet.encrypt(filename.encode()).decode()
+
+                self.sio.emit("send_message", {
+                    "username": self.username,
+                    "message": encrypted,
+                    "type": media_type,
+                    "media_filename": filename,
+                    "temp_id": temp_id,
+                    "client_timestamp": datetime.now().isoformat()
+                })
+
+                # Don't show immediately - wait for server confirmation to avoid duplicates
+
+            else:
+                error_msg = f"Upload failed: HTTP {response.status_code}"
+                self.after(0, lambda: self._show_system_message(f"❌ {error_msg}"))
+
+        except Exception as e:
+            logger.error(f"Media upload error: {e}")
+            self.after(0, lambda: self._show_system_message(f"❌ Upload error: {e}"))
+
+    def _add_message_to_chat(self, username: str, content: str, timestamp: str,
+                           message_type: str = MessageType.TEXT, is_own: bool = False,
+                           message_id: Optional[str] = None, can_delete: bool = False,
+                           media_path: Optional[str] = None):
+        """Add a message to the chat display"""
+
+        # Create message widget
+        message_widget = ChatMessage(
+            parent=self.chat_scroll,
+            username=username,
+            content=content,
+            timestamp=timestamp,
+            message_type=message_type,
+            is_own=is_own,
+            message_id=message_id,
+            can_delete=can_delete,
+            media_path=media_path
+        )
+
+        message_widget.pack(fill="x", padx=10, pady=5)
+
+        # Store reference
+        if message_id:
+            self.message_widgets[message_id] = message_widget
+
+        # Auto-scroll to bottom
+        self.after(100, lambda: self.chat_scroll._parent_canvas.yview_moveto(1.0))
+
+    def _show_system_message(self, message: str):
+        """Show a system message"""
+        self._add_message_to_chat(
+            username="System",
+            content=message,
+            timestamp=datetime.now().strftime("%H:%M:%S"),
+            message_type=MessageType.SYSTEM
+        )
+
+    def _delete_message(self, message_id: str):
+        """Delete a message"""
         self.sio.emit("delete_message", {"message_id": message_id})
 
-    def _upload_and_send_media(self, filepath, mtype):
-        try:
-            with open(filepath, "rb") as f:
-                files = {"file": (os.path.basename(filepath), f)}
-                r = requests.post(UPLOAD_ENDPOINT, files=files, timeout=30)
-            if not r.ok: raise Exception(f"Upload failed: {r.status_code}")
-            data = r.json()
-            if not data.get("success"): raise Exception(data.get('error', 'Unknown upload error'))
-            filename = data["filename"]
-            temp_id = f"temp_{uuid.uuid4()}"
-            enc = self.fernet.encrypt(filename.encode()).decode()
-            self.sio.emit("send_message", {"username": self.username, "message": enc, "type": mtype, "media_filename": filename, "temp_id": temp_id})
-            ts = datetime.now().strftime("%H:%M:%S")
-            if mtype == "image": self._display_image(filepath, self.username, ts, temp_id, can_delete=True)
-            elif mtype == "voice": self._display_voice_message(filepath, self.username, ts, temp_id, can_delete=True)
-        except Exception as e: self._append_chat("System", f"❌ Failed to send media: {e}", tag="system")
+    # Socket event handlers
+    def _on_socket_connect(self):
+        """Handle socket connection"""
+        logger.info("Connected to chat server")
 
-    def _on_toggle_record(self):
-        if self._recording: self._recording = False; self.record_btn.config(text="🎤 Record")
+        # Start periodic connection health check
+        self._start_health_check()
+
+    def _on_socket_disconnect(self):
+        """Handle socket disconnection"""
+        logger.info("Disconnected from chat server")
+
+        # Stop health check
+        self._stop_health_check()
+
+        # Clear user session and return to login
+        self._logout_user()
+
+        # Show disconnection message on login screen
+        self.after(100, lambda: self._show_status("⚠️ Disconnected from server. Please log in again.", "error"))
+
+    def _on_socket_connect_error(self, data):
+        """Handle socket connection error"""
+        logger.error(f"Socket connection error: {data}")
+
+        # Show error and reset login state
+        self.after(0, lambda: self._show_status("Failed to connect to server. Please try again.", "error"))
+        self.after(0, lambda: self.login_btn.configure(state="normal") if hasattr(self, 'login_btn') else None)
+
+    def _on_system_message(self, data):
+        """Handle system message"""
+        message = data.get("message", "")
+        self._show_system_message(message)
+
+    # Chat history handler removed - no longer processing historical messages due to encryption issues
+
+    def _on_receive_message(self, data):
+        """Handle new message"""
+        try:
+            decrypted = self.fernet.decrypt(data["message"].encode()).decode()
+            self._display_received_message(data, decrypted)
+        except Exception as e:
+            logger.warning(f"Failed to decrypt message: {e}")
+            self._show_system_message("[Could not decrypt a message]")
+
+    def _display_received_message(self, data, decrypted_content):
+        """Display a received message"""
+        username = data.get("username", "Unknown")
+        timestamp = iso_to_local_time(data.get("timestamp"))
+        message_type = data.get("type", MessageType.TEXT)
+        message_id = data.get("id")
+        can_delete = data.get("can_delete", False)
+        media_filename = data.get("media_filename")
+
+        is_own = username == self.username
+
+        if message_type in [MessageType.IMAGE, MessageType.VOICE] and media_filename:
+            # Download media file
+            media_url = f"{Config.MEDIA_BASE}/{media_filename}"
+            threading.Thread(
+                target=self._download_and_display_media,
+                args=(media_url, username, timestamp, message_type, message_id, can_delete),
+                daemon=True
+            ).start()
         else:
-            if sd is None: messagebox.showerror("Missing Dependencies", "sounddevice is required for recording."); return
-            self._recording = True; self.record_btn.config(text="⏹ Stop")
-            threading.Thread(target=self._record_voice_thread, daemon=True).start()
+            # Display text message
+            display_username = username
+            if message_type == MessageType.ANNOUNCEMENT:
+                display_username = "📢 ANNOUNCEMENT"
 
-    def _record_voice_thread(self):
+            self._add_message_to_chat(
+                username=display_username,
+                content=decrypted_content,
+                timestamp=timestamp,
+                message_type=message_type,
+                is_own=is_own,
+                message_id=message_id,
+                can_delete=can_delete
+            )
+
+    def _download_and_display_media(self, url: str, username: str, timestamp: str,
+                                  message_type: str, message_id: Optional[str], can_delete: bool):
+        """Download and display media file"""
         try:
-            temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".wav"); temp_path = temp_file.name; temp_file.close()
-            with sf.SoundFile(temp_path, mode='w', samplerate=16000, channels=1, subtype='PCM_16') as file:
-                def callback(indata, frames, time, status):
-                    if not self._recording: raise sd.CallbackStop()
-                    file.write(indata)
-                with sd.InputStream(samplerate=16000, channels=1, callback=callback):
-                    while self._recording: sd.sleep(100)
-            self._upload_and_send_media(temp_path, "voice")
-        except Exception as e: self._append_chat("System", f"❌ Recording error: {e}", tag="system")
-        finally: self._recording = False; self.after(0, lambda: self.record_btn.config(text="🎤 Record"))
+            response = requests.get(url, timeout=20)
+            response.raise_for_status()
 
-    def _on_enter(self, event): self._send_text_message(); return "break"
-    def _on_ctrl_enter(self, event): return None
+            # Save to temp file
+            ext = os.path.splitext(os.path.basename(url))[1]
+            temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=ext, prefix="chatbox_media_")
+            temp_path = temp_file.name
+
+            with open(temp_path, "wb") as f:
+                f.write(response.content)
+
+            self.temp_files.append(temp_path)
+
+            # Display message
+            self.after(0, lambda: self._add_message_to_chat(
+                username=username,
+                content=f"[{message_type.upper()}]",
+                timestamp=timestamp,
+                message_type=message_type,
+                is_own=username == self.username,
+                message_id=message_id,
+                can_delete=can_delete,
+                media_path=temp_path
+            ))
+
+        except Exception as e:
+            logger.error(f"Media download error: {e}")
+            self.after(0, lambda: self._show_system_message(f"❌ Media download failed: {e}"))
+
+    def _on_user_status(self, data):
+        """Handle user status update"""
+        # Handle admin/mute status for current user
+        if "is_admin" in data or "is_muted" in data:
+            self.is_admin = data.get("is_admin", False)
+            self.is_muted = data.get("is_muted", False)
+
+            # Update current user UI
+            user_text = f"👤 {self.username}"
+            if self.is_admin:
+                user_text += " (Admin)"
+            if self.is_muted:
+                user_text += " (Muted)"
+
+            self.user_info_label.configure(text=user_text)
+
+        # Handle online/offline status for all users
+        if "username" in data and "online" in data:
+            username = data["username"]
+            online = data["online"]
+
+            if online:
+                self.online_users.add(username)
+                logger.info(f"{username} is now online")
+            else:
+                self.online_users.discard(username)
+                logger.info(f"{username} is now offline")
+
+            # Update online users display
+            self._update_online_users_display()
+
+    def _update_online_users_display(self):
+        """Update the online users display"""
+        try:
+            if hasattr(self, 'online_users_label') and self.online_users_label:
+                online_count = len(self.online_users)
+                if online_count == 0:
+                    self.online_users_label.configure(text="👥 Online: None")
+                elif online_count == 1:
+                    user = list(self.online_users)[0]
+                    self.online_users_label.configure(text=f"👥 Online: {user}")
+                else:
+                    self.online_users_label.configure(text=f"👥 Online ({online_count}): {', '.join(sorted(self.online_users))}")
+        except Exception as e:
+            logger.error(f"Failed to update online users display: {e}")
+
+    def _on_typing_status(self, data):
+        """Handle typing status from other users"""
+        try:
+            username = data.get("username")
+            is_typing = data.get("typing", False)
+
+            if not username:
+                return
+
+            if is_typing:
+                self.typing_users.add(username)
+            else:
+                self.typing_users.discard(username)
+
+            # Update typing display
+            self._update_typing_display()
+
+        except Exception as e:
+            logger.error(f"Failed to handle typing status: {e}")
+
+    def _update_typing_display(self):
+        """Update the typing indicator display"""
+        try:
+            if not hasattr(self, 'typing_label'):
+                return
+
+            if not self.typing_users:
+                self.typing_label.configure(text="")
+                return
+
+            typing_list = sorted(list(self.typing_users))
+            if len(typing_list) == 1:
+                text = f"{typing_list[0]} is typing..."
+            elif len(typing_list) == 2:
+                text = f"{typing_list[0]} and {typing_list[1]} are typing..."
+            else:
+                text = f"{typing_list[0]}, {typing_list[1]} and {len(typing_list)-2} others are typing..."
+
+            self.typing_label.configure(text=text)
+
+        except Exception as e:
+            logger.error(f"Failed to update typing display: {e}")
+
+    def _on_key_press(self, event):
+        """Handle key press in message entry - start typing indicator"""
+        try:
+            # Ignore special keys
+            if event.keysym in ['Return', 'Tab', 'Shift_L', 'Shift_R', 'Control_L', 'Control_R', 'Alt_L', 'Alt_R']:
+                return
+
+            # Only send typing if connected and not currently typing
+            if self.sio and self.sio.connected and hasattr(self, 'typing_timer'):
+                # Cancel previous timer
+                if self.typing_timer:
+                    self.after_cancel(self.typing_timer)
+
+                # Send typing indicator
+                self._send_typing_status(True)
+
+                # Set timer to stop typing after 3 seconds of inactivity
+                self.typing_timer = self.after(3000, lambda: self._send_typing_status(False))
+
+        except Exception as e:
+            logger.error(f"Key press error: {e}")
+
+    def _on_key_release(self, event):
+        """Handle key release in message entry"""
+        # The typing timer will handle stopping typing indicator
+        pass
+
+    def _send_typing_status(self, is_typing: bool):
+        """Send typing status to server"""
+        try:
+            if self.sio and self.sio.connected:
+                self.sio.emit("typing", {"typing": is_typing})
+
+            # Clear timer when stopping typing
+            if not is_typing and self.typing_timer:
+                self.typing_timer = None
+
+        except Exception as e:
+            logger.error(f"Failed to send typing status: {e}")
 
     def _on_message_deleted(self, data):
-        message_id = data.get('message_id')
-        message_tag = f"msg_{message_id}"
-        ranges = self.chat_area.tag_ranges(message_tag)
-        if ranges:
-            start_pos = ranges[0]
-            self.chat_area.config(state=tk.NORMAL)
-            self.chat_area.delete(start_pos, ranges[1])
-            self.chat_area.insert(start_pos, f"🗑️ [{datetime.now().strftime('%H:%M:%S')}] [Message deleted]\n\n")
-            self.chat_area.tag_delete(message_tag)
-            self.chat_area.config(state=tk.DISABLED)
+        """Handle message deletion"""
+        message_id = data.get("message_id")
+        if message_id and message_id in self.message_widgets:
+            widget = self.message_widgets[message_id]
+            widget.destroy()
+            del self.message_widgets[message_id]
+
+            # Show deletion notice
+            self._show_system_message("🗑️ [Message deleted]")
 
     def _on_message_confirmed(self, data):
-        temp_id, real_id = data.get("temp_id"), data.get("real_id")
-        if not (temp_id and real_id): return
-        temp_tag, real_tag = f"msg_{temp_id}", f"msg_{real_id}"
-        ranges = self.chat_area.tag_ranges(temp_tag)
-        if ranges:
-            self.chat_area.tag_remove(temp_tag, ranges[0], ranges[1])
-            self.chat_area.tag_add(real_tag, ranges[0], ranges[1])
-            self.chat_area.tag_bind(real_tag, "<Button-3>", lambda e, mid=real_id: self._show_delete_menu(e, mid))
+        """Handle message confirmation (temp ID -> real ID)"""
+        temp_id = data.get("temp_id")
+        real_id = data.get("real_id")
 
-    def _send_text_message(self):
-        txt = self.input_text.get("1.0", tk.END).strip()
-        if not txt: return
-        self.input_text.delete("1.0", tk.END)
+        if temp_id and real_id and temp_id in self.message_widgets:
+            widget = self.message_widgets[temp_id]
+            widget.message_id = real_id
+
+            # Update reference
+            self.message_widgets[real_id] = widget
+            del self.message_widgets[temp_id]
+
+    def _on_closing(self):
+        """Handle application close"""
         try:
-            temp_id = f"temp_{uuid.uuid4()}"
-            enc = self.fernet.encrypt(txt.encode()).decode()
-            self.sio.emit("send_message", {"username": self.username, "message": enc, "type": "text", "temp_id": temp_id})
-            if not txt.startswith('/'): self._append_chat(self.username, txt, tag="you", ts=datetime.now().strftime("%H:%M:%S"), message_id=temp_id, can_delete=True)
-        except Exception as e: self._append_chat("System", f"❌ Failed to send message: {e}", tag="system")
+            # Stop health check
+            self._stop_health_check()
 
-    def _append_chat(self, who, message, tag="other", ts=None, message_id=None, can_delete=False):
-        self.chat_area.config(state=tk.NORMAL)
-        start_index = self.chat_area.index(tk.INSERT)
-        ts = ts or datetime.now().strftime("%H:%M:%S")
-        self.chat_area.insert(tk.END, f"[{ts}] {who}: ", tag)
-        self.chat_area.insert(tk.END, f"{message}\n\n")
-        if can_delete and message_id:
-            message_tag = f"msg_{message_id}"
-            self.chat_area.tag_add(message_tag, start_index, f"{start_index} + {len(message)+len(who)+len(ts)+6} chars")
-            self.chat_area.tag_bind(message_tag, "<Button-3>", lambda e, mid=message_id: self._show_delete_menu(e, mid))
-        self.chat_area.config(state=tk.DISABLED)
-        self.chat_area.yview(tk.END)
+            # Disconnect socket
+            if self.sio.connected:
+                self.sio.disconnect()
 
-    def _cleanup_resources(self):
-        self._recording = False
-        if AUDIO_BACKEND == 'pygame': pygame.mixer.quit()
-        cleanup_temp_files()
-        if self.sio and self.sio.connected: self.sio.disconnect()
-    def on_close(self): self._cleanup_resources(); self.destroy()
+            # Clean up temp files
+            for temp_file in self.temp_files:
+                try:
+                    os.unlink(temp_file)
+                except:
+                    pass
+
+            # Stop audio
+            if AUDIO_PLAYBACK_AVAILABLE and pygame:
+                pygame.mixer.quit()
+
+        except Exception as e:
+            logger.error(f"Cleanup error: {e}")
+        finally:
+            self.destroy()
+
+def main():
+    """Main application entry point"""
+    try:
+        app = ChatApp()
+        app.mainloop()
+    except Exception as e:
+        logger.error(f"Application error: {e}")
+        messagebox.showerror("Application Error", f"An error occurred: {str(e)}")
 
 if __name__ == "__main__":
-    app = ChatApp()
-    app.protocol("WM_DELETE_WINDOW", app.on_close)
-    try: app.mainloop()
-    except KeyboardInterrupt: app.on_close()
+    main()

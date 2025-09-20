@@ -50,7 +50,7 @@ def test_client_config():
     print("=" * 50)
 
     try:
-        from main_modern import Config as ClientConfig
+        from main import Config as ClientConfig
         print("[OK] Client configuration loaded successfully")
 
         print(f"[INFO] HTTP Server URL: {ClientConfig.HTTP_SERVER_URL}")
@@ -121,8 +121,8 @@ if __name__ == "__main__":
         print("\nNext steps:")
         print("1. Update database credentials in .env file")
         print("2. Set a secure FLASK_SECRET_KEY for production")
-        print("3. Run: python server_modern.py")
-        print("4. Run: python main_modern.py")
+        print("3. Run: python server.py")
+        print("4. Run: python main.py")
     else:
         print("[OVERALL] Some tests failed. Please check the errors above.")
         print("\nTroubleshooting:")

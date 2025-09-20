@@ -64,7 +64,7 @@ def test_server_imports():
     print("Testing server imports...")
 
     try:
-        from server_modern import DatabaseManager, SecurityManager, MessageManager, SessionManager
+        from server import DatabaseManager, SecurityManager, MessageManager, SessionManager
         print("  [OK] Server components imported")
         return True
     except ImportError as e:
@@ -76,7 +76,7 @@ def test_client_imports():
     print("Testing client imports...")
 
     try:
-        from main_modern import ChatApp, ChatMessage, VoiceMessageWidget
+        from main import ChatApp, ChatMessage, VoiceMessageWidget
         print("  [OK] Client components imported")
         return True
     except ImportError as e:
@@ -88,7 +88,7 @@ def test_security():
     print("Testing security functions...")
 
     try:
-        from server_modern import SecurityManager
+        from server import SecurityManager
 
         security = SecurityManager()
 
@@ -145,8 +145,8 @@ def run_tests():
     if passed == total:
         print("SUCCESS: All tests passed! Modern ChatBox is ready.")
         print("\nTo run the application:")
-        print("1. Start server: python server_modern.py")
-        print("2. Start client: python main_modern.py")
+        print("1. Start server: python server.py")
+        print("2. Start client: python main.py")
     else:
         print("WARNING: Some tests failed. Check the issues above.")
         print("\nCommon solutions:")

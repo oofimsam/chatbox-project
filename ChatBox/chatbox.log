@@ -1882,3 +1882,793 @@ TypeError: Object of type set is not JSON serializable
 2025-09-20 04:36:25,153 - __main__ - INFO - User sam disconnected
 2025-09-20 04:36:25,153 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:36:25] "POST /socket.io/?transport=polling&EIO=4&sid=61D1BxhCBl1VIyUFAAAE HTTP/1.1" 200 -
 2025-09-20 04:36:25,153 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:36:25] "GET /socket.io/?transport=polling&EIO=4&sid=61D1BxhCBl1VIyUFAAAE&t=1758332182.6532397 HTTP/1.1" 200 -
+2025-09-20 04:41:14,109 - __main__ - INFO - Session removed for sam (SID: http_2d9...)
+2025-09-20 04:41:14,109 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 04:41:14,109 - __main__ - INFO - Session removed for sam (SID: http_016...)
+2025-09-20 04:41:14,109 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 04:42:14,110 - __main__ - INFO - Session removed for sam (SID: http_a83...)
+2025-09-20 04:42:14,110 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 04:55:59,446 - __main__ - INFO - Cleaning up server resources...
+2025-09-20 04:56:01,556 - config - INFO - Configuration validation passed
+2025-09-20 04:56:01,617 - mysql.connector - INFO - package: mysql.connector.plugins
+2025-09-20 04:56:01,617 - mysql.connector - INFO - plugin_name: caching_sha2_password
+2025-09-20 04:56:01,617 - mysql.connector - INFO - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2025-09-20 04:56:01,626 - __main__ - INFO - Database schema initialized successfully
+2025-09-20 04:56:01,626 - __main__ - INFO - Database connection established successfully
+2025-09-20 04:56:01,626 - __main__ - INFO - Message cache cleared and counter reset
+2025-09-20 04:56:01,626 - __main__ - INFO - No old messages to clear
+2025-09-20 04:56:01,657 - __main__ - INFO - Background tasks started
+2025-09-20 04:56:01,657 - __main__ - INFO - ChatBox server initialized successfully
+2025-09-20 04:56:01,657 - __main__ - INFO - Starting ChatBox server on 127.0.0.1:5000
+2025-09-20 04:56:01,657 - werkzeug - WARNING - Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-09-20 04:56:01,662 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-20 04:56:01,664 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 04:56:05,475 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:05] "GET /config HTTP/1.1" 200 -
+2025-09-20 04:56:11,018 - __main__ - INFO - Login attempt started
+2025-09-20 04:56:11,018 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 04:56:11,019 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 04:56:11,019 - __main__ - INFO - Querying database for user: sam
+2025-09-20 04:56:11,019 - __main__ - INFO - Database query returned 1 users
+2025-09-20 04:56:11,019 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 04:56:11,224 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 04:56:11,227 - __main__ - INFO - Session created for sam (SID: http_b39...)
+2025-09-20 04:56:11,227 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 04:56:11,228 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "POST /login HTTP/1.1" 200 -
+2025-09-20 04:56:11,231 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "GET /socket.io/?transport=polling&EIO=4&t=1758333371.2308037 HTTP/1.1" 200 -
+2025-09-20 04:56:11,234 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=UTG1B7atMrAlMA7lAAAG&t=1758333371.232806 HTTP/1.1[0m" 400 -
+2025-09-20 04:56:11,237 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "POST /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG HTTP/1.1" 200 -
+2025-09-20 04:56:11,237 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "GET /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG&t=1758333371.2358408 HTTP/1.1" 200 -
+2025-09-20 04:56:11,241 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "POST /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG HTTP/1.1" 200 -
+2025-09-20 04:56:11,242 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "GET /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG&t=1758333371.2388551 HTTP/1.1" 200 -
+2025-09-20 04:56:11,242 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 04:56:11,245 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "GET /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG&t=1758333371.2443683 HTTP/1.1" 200 -
+2025-09-20 04:56:11,343 - __main__ - INFO - Re-encrypting 1 messages for user
+2025-09-20 04:56:11,343 - __main__ - INFO - Successfully re-encrypted 1 messages
+2025-09-20 04:56:11,343 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:11] "GET /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG&t=1758333371.2469156 HTTP/1.1" 200 -
+2025-09-20 04:56:14,702 - __main__ - INFO - Session removed for sam (SID: eyAnC_i5...)
+2025-09-20 04:56:14,702 - __main__ - INFO - User sam disconnected
+2025-09-20 04:56:14,702 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:14] "POST /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG HTTP/1.1" 200 -
+2025-09-20 04:56:14,702 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:14] "GET /socket.io/?transport=polling&EIO=4&sid=UTG1B7atMrAlMA7lAAAG&t=1758333371.3447192 HTTP/1.1" 200 -
+2025-09-20 04:56:17,628 - __main__ - INFO - Login attempt started
+2025-09-20 04:56:17,628 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 04:56:17,628 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 04:56:17,628 - __main__ - INFO - Querying database for user: sam
+2025-09-20 04:56:17,628 - __main__ - INFO - Database query returned 1 users
+2025-09-20 04:56:17,628 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 04:56:17,834 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 04:56:17,837 - __main__ - INFO - Session created for sam (SID: http_416...)
+2025-09-20 04:56:17,837 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 04:56:17,837 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "POST /login HTTP/1.1" 200 -
+2025-09-20 04:56:17,840 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "GET /socket.io/?transport=polling&EIO=4&t=1758333377.8399816 HTTP/1.1" 200 -
+2025-09-20 04:56:17,842 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333377.8419752 HTTP/1.1[0m" 400 -
+2025-09-20 04:56:17,845 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:17,846 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "GET /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333377.8444798 HTTP/1.1" 200 -
+2025-09-20 04:56:17,851 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:17,851 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "GET /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333377.8479917 HTTP/1.1" 200 -
+2025-09-20 04:56:17,851 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 04:56:17,854 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "GET /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333377.8529987 HTTP/1.1" 200 -
+2025-09-20 04:56:17,952 - __main__ - INFO - Re-encrypting 1 messages for user
+2025-09-20 04:56:17,952 - __main__ - INFO - Successfully re-encrypted 1 messages
+2025-09-20 04:56:17,953 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:17] "GET /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333377.8545184 HTTP/1.1" 200 -
+2025-09-20 04:56:18,298 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:18] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:18,447 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:18] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:18,580 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:18] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:18,714 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:18] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:18,985 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:18] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:18,989 - __main__ - INFO - Message 2 added from sam
+2025-09-20 04:56:18,989 - __main__ - INFO - Message 2 sent by sam
+2025-09-20 04:56:18,989 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:18] "GET /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333377.9539022 HTTP/1.1" 200 -
+2025-09-20 04:56:19,857 - __main__ - INFO - Session removed for sam (SID: 2CcTlGz_...)
+2025-09-20 04:56:19,857 - __main__ - INFO - User sam disconnected
+2025-09-20 04:56:19,857 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:19] "POST /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI HTTP/1.1" 200 -
+2025-09-20 04:56:19,857 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:19] "GET /socket.io/?transport=polling&EIO=4&sid=B-6Vk_pL8S9mAfByAAAI&t=1758333378.991881 HTTP/1.1" 200 -
+2025-09-20 04:56:23,145 - __main__ - INFO - Login attempt started
+2025-09-20 04:56:23,145 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 04:56:23,146 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 04:56:23,146 - __main__ - INFO - Querying database for user: sam
+2025-09-20 04:56:23,146 - __main__ - INFO - Database query returned 1 users
+2025-09-20 04:56:23,146 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 04:56:23,352 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 04:56:23,358 - __main__ - INFO - Session created for sam (SID: http_19c...)
+2025-09-20 04:56:23,358 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 04:56:23,358 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "POST /login HTTP/1.1" 200 -
+2025-09-20 04:56:23,370 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "GET /socket.io/?transport=polling&EIO=4&t=1758333383.359647 HTTP/1.1" 200 -
+2025-09-20 04:56:23,372 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK&t=1758333383.3716865 HTTP/1.1[0m" 400 -
+2025-09-20 04:56:23,375 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "POST /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK HTTP/1.1" 200 -
+2025-09-20 04:56:23,375 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "GET /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK&t=1758333383.3742154 HTTP/1.1" 200 -
+2025-09-20 04:56:23,379 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "POST /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK HTTP/1.1" 200 -
+2025-09-20 04:56:23,379 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "GET /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK&t=1758333383.3767343 HTTP/1.1" 200 -
+2025-09-20 04:56:23,379 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 04:56:23,382 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "GET /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK&t=1758333383.3807485 HTTP/1.1" 200 -
+2025-09-20 04:56:23,480 - __main__ - INFO - Re-encrypting 2 messages for user
+2025-09-20 04:56:23,480 - __main__ - INFO - Successfully re-encrypted 2 messages
+2025-09-20 04:56:23,481 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:23] "GET /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK&t=1758333383.3827467 HTTP/1.1" 200 -
+2025-09-20 04:56:25,310 - __main__ - INFO - Session removed for sam (SID: VIZb0jde...)
+2025-09-20 04:56:25,310 - __main__ - INFO - User sam disconnected
+2025-09-20 04:56:25,310 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:25] "POST /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK HTTP/1.1" 200 -
+2025-09-20 04:56:25,310 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 04:56:25] "GET /socket.io/?transport=polling&EIO=4&sid=vVNHQ60dw0yQCYFeAAAK&t=1758333383.4820573 HTTP/1.1" 200 -
+2025-09-20 05:01:14,129 - __main__ - INFO - Session removed for sam (SID: http_b39...)
+2025-09-20 05:01:14,129 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 05:02:14,130 - __main__ - INFO - Session removed for sam (SID: http_416...)
+2025-09-20 05:02:14,130 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 05:02:14,130 - __main__ - INFO - Session removed for sam (SID: http_19c...)
+2025-09-20 05:02:14,130 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 05:34:19,470 - __main__ - INFO - Cleaning up server resources...
+2025-09-20 05:34:21,570 - config - INFO - Configuration validation passed
+2025-09-20 05:34:21,649 - mysql.connector - INFO - package: mysql.connector.plugins
+2025-09-20 05:34:21,649 - mysql.connector - INFO - plugin_name: caching_sha2_password
+2025-09-20 05:34:21,649 - mysql.connector - INFO - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2025-09-20 05:34:21,662 - __main__ - INFO - Database schema initialized successfully
+2025-09-20 05:34:21,662 - __main__ - INFO - Database connection established successfully
+2025-09-20 05:34:21,662 - __main__ - INFO - Message cache cleared and counter reset
+2025-09-20 05:34:21,665 - __main__ - INFO - Cleared 1 old messages with incompatible encryption format
+2025-09-20 05:34:21,703 - __main__ - INFO - Background tasks started
+2025-09-20 05:34:21,703 - __main__ - INFO - ChatBox server initialized successfully
+2025-09-20 05:34:21,703 - __main__ - INFO - Starting ChatBox server on 127.0.0.1:5000
+2025-09-20 05:34:21,703 - werkzeug - WARNING - Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-09-20 05:34:21,709 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-20 05:34:21,709 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 05:34:22,822 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:22] "GET /config HTTP/1.1" 200 -
+2025-09-20 05:34:26,708 - __main__ - INFO - Login attempt started
+2025-09-20 05:34:26,709 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 05:34:26,709 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 05:34:26,709 - __main__ - INFO - Querying database for user: sam
+2025-09-20 05:34:26,709 - __main__ - INFO - Database query returned 1 users
+2025-09-20 05:34:26,709 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 05:34:26,914 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 05:34:26,917 - __main__ - INFO - Session created for sam (SID: http_21f...)
+2025-09-20 05:34:26,917 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 05:34:26,917 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "POST /login HTTP/1.1" 200 -
+2025-09-20 05:34:26,921 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "GET /socket.io/?transport=polling&EIO=4&t=1758335666.919534 HTTP/1.1" 200 -
+2025-09-20 05:34:26,922 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM&t=1758335666.9210389 HTTP/1.1[0m" 400 -
+2025-09-20 05:34:26,925 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "POST /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM HTTP/1.1" 200 -
+2025-09-20 05:34:26,925 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "GET /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM&t=1758335666.9240525 HTTP/1.1" 200 -
+2025-09-20 05:34:26,929 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "POST /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM HTTP/1.1" 200 -
+2025-09-20 05:34:26,929 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "GET /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM&t=1758335666.9265668 HTTP/1.1" 200 -
+2025-09-20 05:34:26,929 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 05:34:26,932 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:26] "GET /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM&t=1758335666.9305646 HTTP/1.1" 200 -
+2025-09-20 05:34:27,030 - __main__ - INFO - Re-encrypting 2 messages for user
+2025-09-20 05:34:27,030 - __main__ - INFO - Successfully re-encrypted 2 messages
+2025-09-20 05:34:27,030 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:27] "GET /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM&t=1758335666.932082 HTTP/1.1" 200 -
+2025-09-20 05:34:28,989 - __main__ - INFO - Session removed for sam (SID: 7HaN_qej...)
+2025-09-20 05:34:28,989 - __main__ - INFO - User sam disconnected
+2025-09-20 05:34:28,989 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:28] "POST /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM HTTP/1.1" 200 -
+2025-09-20 05:34:28,989 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 05:34:28] "GET /socket.io/?transport=polling&EIO=4&sid=GVgxNPbwH_KNWnS0AAAM&t=1758335667.030814 HTTP/1.1" 200 -
+2025-09-20 05:40:14,165 - __main__ - INFO - Session removed for sam (SID: http_21f...)
+2025-09-20 05:40:14,165 - __main__ - INFO - Removed inactive session for sam
+2025-09-20 18:35:16,982 - config - INFO - Configuration validation passed
+2025-09-20 18:35:17,068 - mysql.connector - INFO - package: mysql.connector.plugins
+2025-09-20 18:35:17,068 - mysql.connector - INFO - plugin_name: caching_sha2_password
+2025-09-20 18:35:17,068 - mysql.connector - INFO - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2025-09-20 18:35:17,110 - __main__ - INFO - Database schema initialized successfully
+2025-09-20 18:35:17,110 - __main__ - INFO - Database connection established successfully
+2025-09-20 18:35:17,110 - __main__ - INFO - Message cache cleared and counter reset
+2025-09-20 18:35:17,112 - __main__ - INFO - No old messages to clear
+2025-09-20 18:35:17,213 - __main__ - INFO - Background tasks started
+2025-09-20 18:35:17,213 - __main__ - INFO - ChatBox server initialized successfully
+2025-09-20 18:35:17,213 - __main__ - INFO - Starting ChatBox server on 127.0.0.1:5000
+2025-09-20 18:35:17,213 - werkzeug - WARNING - Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-09-20 18:35:17,219 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-20 18:35:17,220 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 18:35:21,452 - __main__ - INFO - Login attempt started
+2025-09-20 18:35:21,452 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:35:21,452 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:35:21,452 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:35:21,473 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:35:21,473 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:35:21,678 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 18:35:21,693 - __main__ - INFO - Session created for sam (SID: http_656...)
+2025-09-20 18:35:21,694 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 18:35:21,694 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:35:21,698 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "GET /socket.io/?transport=polling&EIO=4&t=1758382521.6964488 HTTP/1.1" 200 -
+2025-09-20 18:35:21,699 - engineio.server - ERROR - http://127.0.0.1:5000 is not an accepted origin. (further occurrences of this error will be logged with level INFO)
+2025-09-20 18:35:21,699 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382521.698448 HTTP/1.1[0m" 400 -
+2025-09-20 18:35:21,703 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:21,703 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "GET /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382521.7014635 HTTP/1.1" 200 -
+2025-09-20 18:35:21,707 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:21,708 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "GET /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382521.7054756 HTTP/1.1" 200 -
+2025-09-20 18:35:21,708 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 18:35:21,808 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:21] "GET /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382521.7084742 HTTP/1.1" 200 -
+2025-09-20 18:35:23,068 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:23] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:23,204 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:23] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:23,309 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:23] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:23,433 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:23] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:23,555 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:23] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:23,811 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:23] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:24,253 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:24] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:24,255 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:24] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:24,268 - __main__ - INFO - Message 1 added from sam
+2025-09-20 18:35:24,268 - __main__ - INFO - Message 1 sent by sam
+2025-09-20 18:35:24,268 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:24] "GET /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382521.809823 HTTP/1.1" 200 -
+2025-09-20 18:35:24,705 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:24] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:24,913 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:24] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,043 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,156 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,336 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,485 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,638 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,658 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,722 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,798 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,908 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,940 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:25,993 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:25] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:26,047 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:26] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:26,102 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:26] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:26,103 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:26] "GET /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382524.2697587 HTTP/1.1" 200 -
+2025-09-20 18:35:26,811 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:26] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:28,094 - __main__ - INFO - Session removed for sam (SID: YF3T3k2t...)
+2025-09-20 18:35:28,094 - __main__ - INFO - User sam disconnected
+2025-09-20 18:35:28,095 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:28] "POST /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA HTTP/1.1" 200 -
+2025-09-20 18:35:28,095 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:28] "GET /socket.io/?transport=polling&EIO=4&sid=yjLVTRNevUBOZQkdAAAA&t=1758382526.1047657 HTTP/1.1" 200 -
+2025-09-20 18:35:29,902 - __main__ - INFO - Login attempt started
+2025-09-20 18:35:29,902 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:35:29,902 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:35:29,902 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:35:29,903 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:35:29,903 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:35:30,108 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 18:35:30,113 - __main__ - INFO - Session created for sam (SID: http_5fe...)
+2025-09-20 18:35:30,114 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 18:35:30,114 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:35:30,117 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "GET /socket.io/?transport=polling&EIO=4&t=1758382530.1151514 HTTP/1.1" 200 -
+2025-09-20 18:35:30,118 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382530.117152 HTTP/1.1[0m" 400 -
+2025-09-20 18:35:30,121 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:35:30,122 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382530.1201642 HTTP/1.1" 200 -
+2025-09-20 18:35:30,125 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:35:30,125 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382530.122182 HTTP/1.1" 200 -
+2025-09-20 18:35:30,125 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 18:35:30,226 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:30] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382530.1272013 HTTP/1.1" 200 -
+2025-09-20 18:35:52,981 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:52] "GET /config HTTP/1.1" 200 -
+2025-09-20 18:35:55,117 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:55] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382530.22706 HTTP/1.1" 200 -
+2025-09-20 18:35:55,120 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:55] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:35:57,506 - __main__ - INFO - Login attempt started
+2025-09-20 18:35:57,506 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:35:57,507 - __main__ - INFO - Login attempt for username: mahdi
+2025-09-20 18:35:57,507 - __main__ - INFO - Querying database for user: mahdi
+2025-09-20 18:35:57,507 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:35:57,507 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:35:57,713 - __main__ - INFO - Password verification successful for user: mahdi
+2025-09-20 18:35:57,717 - __main__ - INFO - Session created for mahdi (SID: http_e5f...)
+2025-09-20 18:35:57,717 - __main__ - INFO - User 'mahdi' logged in successfully
+2025-09-20 18:35:57,717 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:35:57,721 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "GET /socket.io/?transport=polling&EIO=4&t=1758382557.7181153 HTTP/1.1" 200 -
+2025-09-20 18:35:57,732 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382557.7211437 HTTP/1.1[0m" 400 -
+2025-09-20 18:35:57,736 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:35:57,736 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382557.7342176 HTTP/1.1" 200 -
+2025-09-20 18:35:57,739 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:35:57,739 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382557.7372184 HTTP/1.1" 200 -
+2025-09-20 18:35:57,739 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382555.117693 HTTP/1.1" 200 -
+2025-09-20 18:35:57,741 - __main__ - INFO - Socket authenticated for mahdi
+2025-09-20 18:35:57,841 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:35:57] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382557.7422535 HTTP/1.1" 200 -
+2025-09-20 18:36:02,743 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:02] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:02,743 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:02] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382557.7422535 HTTP/1.1" 200 -
+2025-09-20 18:36:02,955 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:02] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:02,955 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:02] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382562.744512 HTTP/1.1" 200 -
+2025-09-20 18:36:03,172 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:03,172 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382562.9565225 HTTP/1.1" 200 -
+2025-09-20 18:36:03,464 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:03,464 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382563.1730502 HTTP/1.1" 200 -
+2025-09-20 18:36:03,466 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:03,472 - __main__ - INFO - Message 2 added from mahdi
+2025-09-20 18:36:03,473 - __main__ - INFO - Message 2 sent by mahdi
+2025-09-20 18:36:03,473 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382563.4657102 HTTP/1.1" 200 -
+2025-09-20 18:36:03,473 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:03] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382557.8425806 HTTP/1.1" 200 -
+2025-09-20 18:36:06,163 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:06] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:06,163 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:06] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382563.4747338 HTTP/1.1" 200 -
+2025-09-20 18:36:09,263 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:09,263 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382563.4757328 HTTP/1.1" 200 -
+2025-09-20 18:36:09,399 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:09,399 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382569.2644827 HTTP/1.1" 200 -
+2025-09-20 18:36:09,524 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:09,524 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382569.4009314 HTTP/1.1" 200 -
+2025-09-20 18:36:09,636 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:09,637 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382569.5253105 HTTP/1.1" 200 -
+2025-09-20 18:36:09,812 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:09,812 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382569.6381502 HTTP/1.1" 200 -
+2025-09-20 18:36:09,945 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:09,946 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:09] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382569.8137338 HTTP/1.1" 200 -
+2025-09-20 18:36:10,092 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,093 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382569.9471052 HTTP/1.1" 200 -
+2025-09-20 18:36:10,154 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,154 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.0940738 HTTP/1.1" 200 -
+2025-09-20 18:36:10,201 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,202 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.1552596 HTTP/1.1" 200 -
+2025-09-20 18:36:10,407 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,407 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.2039235 HTTP/1.1" 200 -
+2025-09-20 18:36:10,547 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,547 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.4094844 HTTP/1.1" 200 -
+2025-09-20 18:36:10,665 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,666 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.5489292 HTTP/1.1" 200 -
+2025-09-20 18:36:10,792 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,792 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.6662955 HTTP/1.1" 200 -
+2025-09-20 18:36:10,885 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:10,885 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:10] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.7932014 HTTP/1.1" 200 -
+2025-09-20 18:36:11,025 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,025 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382570.886077 HTTP/1.1" 200 -
+2025-09-20 18:36:11,193 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,193 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.0264845 HTTP/1.1" 200 -
+2025-09-20 18:36:11,259 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,259 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.1944897 HTTP/1.1" 200 -
+2025-09-20 18:36:11,294 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,294 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.2596836 HTTP/1.1" 200 -
+2025-09-20 18:36:11,398 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,398 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.2963157 HTTP/1.1" 200 -
+2025-09-20 18:36:11,469 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,470 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.3997943 HTTP/1.1" 200 -
+2025-09-20 18:36:11,552 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,552 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.4714735 HTTP/1.1" 200 -
+2025-09-20 18:36:11,610 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,610 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.553249 HTTP/1.1" 200 -
+2025-09-20 18:36:11,843 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,844 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.6119366 HTTP/1.1" 200 -
+2025-09-20 18:36:11,981 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.8451197 HTTP/1.1" 200 -
+2025-09-20 18:36:11,981 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:11,982 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382566.1641235 HTTP/1.1" 200 -
+2025-09-20 18:36:11,984 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:11] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.9820788 HTTP/1.1" 200 -
+2025-09-20 18:36:14,843 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:14] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:14,844 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:14] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382571.9850855 HTTP/1.1" 200 -
+2025-09-20 18:36:17,019 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,019 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382574.84513 HTTP/1.1" 200 -
+2025-09-20 18:36:17,251 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,251 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.0194967 HTTP/1.1" 200 -
+2025-09-20 18:36:17,421 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,421 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.2523963 HTTP/1.1" 200 -
+2025-09-20 18:36:17,498 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,498 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.4224644 HTTP/1.1" 200 -
+2025-09-20 18:36:17,524 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,524 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.498173 HTTP/1.1" 200 -
+2025-09-20 18:36:17,592 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,592 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.5252712 HTTP/1.1" 200 -
+2025-09-20 18:36:17,644 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,644 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.5939822 HTTP/1.1" 200 -
+2025-09-20 18:36:17,734 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,735 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.6451821 HTTP/1.1" 200 -
+2025-09-20 18:36:17,810 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,810 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.736975 HTTP/1.1" 200 -
+2025-09-20 18:36:17,895 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,895 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.8112566 HTTP/1.1" 200 -
+2025-09-20 18:36:17,952 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:17,953 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:17] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.8960192 HTTP/1.1" 200 -
+2025-09-20 18:36:18,124 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:18] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382577.954257 HTTP/1.1" 200 -
+2025-09-20 18:36:18,124 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:18] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:18,129 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:18] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382571.9830801 HTTP/1.1" 200 -
+2025-09-20 18:36:18,129 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:18] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382578.125292 HTTP/1.1" 200 -
+2025-09-20 18:36:19,954 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:19] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:19,954 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:19] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382578.1297941 HTTP/1.1" 200 -
+2025-09-20 18:36:20,065 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:20,066 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382579.9552128 HTTP/1.1" 200 -
+2025-09-20 18:36:20,120 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382580.0670395 HTTP/1.1" 200 -
+2025-09-20 18:36:20,123 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:20,181 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:20,181 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382580.1212661 HTTP/1.1" 200 -
+2025-09-20 18:36:20,541 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:20,541 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382580.1829762 HTTP/1.1" 200 -
+2025-09-20 18:36:20,749 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382580.5421238 HTTP/1.1" 200 -
+2025-09-20 18:36:20,751 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:20,751 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382578.1297941 HTTP/1.1" 200 -
+2025-09-20 18:36:20,952 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:20,952 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:20] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382580.7522917 HTTP/1.1" 200 -
+2025-09-20 18:36:21,373 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:21,374 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382580.7522917 HTTP/1.1" 200 -
+2025-09-20 18:36:21,471 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:21,471 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382581.3743138 HTTP/1.1" 200 -
+2025-09-20 18:36:21,648 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382581.4720924 HTTP/1.1" 200 -
+2025-09-20 18:36:21,648 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:21,649 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:21] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382580.9539616 HTTP/1.1" 200 -
+2025-09-20 18:36:22,239 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:22,239 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382581.6496344 HTTP/1.1" 200 -
+2025-09-20 18:36:22,406 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:22,406 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382582.2395918 HTTP/1.1" 200 -
+2025-09-20 18:36:22,531 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:22,531 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382582.4077013 HTTP/1.1" 200 -
+2025-09-20 18:36:22,654 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:22,655 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382582.5320928 HTTP/1.1" 200 -
+2025-09-20 18:36:22,721 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382581.6496344 HTTP/1.1" 200 -
+2025-09-20 18:36:22,723 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:22,827 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382582.6559927 HTTP/1.1" 200 -
+2025-09-20 18:36:22,829 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:22,829 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:22] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382582.7211874 HTTP/1.1" 200 -
+2025-09-20 18:36:23,010 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,010 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382582.8294976 HTTP/1.1" 200 -
+2025-09-20 18:36:23,273 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,273 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.0111208 HTTP/1.1" 200 -
+2025-09-20 18:36:23,541 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,541 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.2744663 HTTP/1.1" 200 -
+2025-09-20 18:36:23,543 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,553 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.5423245 HTTP/1.1" 200 -
+2025-09-20 18:36:23,699 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,699 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.5533578 HTTP/1.1" 200 -
+2025-09-20 18:36:23,862 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,862 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.701337 HTTP/1.1" 200 -
+2025-09-20 18:36:23,917 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,917 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.8633392 HTTP/1.1" 200 -
+2025-09-20 18:36:23,958 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:23,958 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:23] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.918002 HTTP/1.1" 200 -
+2025-09-20 18:36:24,025 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,025 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382583.9596624 HTTP/1.1" 200 -
+2025-09-20 18:36:24,337 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,337 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.0263877 HTTP/1.1" 200 -
+2025-09-20 18:36:24,392 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,392 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.3383477 HTTP/1.1" 200 -
+2025-09-20 18:36:24,471 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,471 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.393028 HTTP/1.1" 200 -
+2025-09-20 18:36:24,492 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,492 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.4722857 HTTP/1.1" 200 -
+2025-09-20 18:36:24,576 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,577 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.493354 HTTP/1.1" 200 -
+2025-09-20 18:36:24,641 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,641 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.577179 HTTP/1.1" 200 -
+2025-09-20 18:36:24,803 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.6424108 HTTP/1.1" 200 -
+2025-09-20 18:36:24,803 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:24,804 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:24] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382582.831014 HTTP/1.1" 200 -
+2025-09-20 18:36:25,654 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:25] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:25,654 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:25] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382584.8044066 HTTP/1.1" 200 -
+2025-09-20 18:36:26,358 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:26,358 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382584.8044066 HTTP/1.1" 200 -
+2025-09-20 18:36:26,541 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:26,541 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382585.6559782 HTTP/1.1" 200 -
+2025-09-20 18:36:26,669 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:26,669 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382586.3596041 HTTP/1.1" 200 -
+2025-09-20 18:36:26,856 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:26,857 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:26] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382586.6694996 HTTP/1.1" 200 -
+2025-09-20 18:36:27,019 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,019 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382586.8570964 HTTP/1.1" 200 -
+2025-09-20 18:36:27,201 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,201 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.0196114 HTTP/1.1" 200 -
+2025-09-20 18:36:27,269 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,269 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.2022412 HTTP/1.1" 200 -
+2025-09-20 18:36:27,308 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,308 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.2714453 HTTP/1.1" 200 -
+2025-09-20 18:36:27,364 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,364 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.3095436 HTTP/1.1" 200 -
+2025-09-20 18:36:27,391 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:27,392 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382586.542149 HTTP/1.1" 200 -
+2025-09-20 18:36:27,424 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,424 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.3652406 HTTP/1.1" 200 -
+2025-09-20 18:36:27,523 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,523 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.4254165 HTTP/1.1" 200 -
+2025-09-20 18:36:27,603 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,603 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.524212 HTTP/1.1" 200 -
+2025-09-20 18:36:27,641 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:27,641 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382587.3923364 HTTP/1.1" 200 -
+2025-09-20 18:36:27,696 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,696 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.6044343 HTTP/1.1" 200 -
+2025-09-20 18:36:27,764 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,764 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.6972404 HTTP/1.1" 200 -
+2025-09-20 18:36:27,944 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.7659724 HTTP/1.1" 200 -
+2025-09-20 18:36:27,944 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:27,948 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382587.6420612 HTTP/1.1" 200 -
+2025-09-20 18:36:27,948 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:27] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.9450424 HTTP/1.1" 200 -
+2025-09-20 18:36:29,367 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:29,367 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382587.948042 HTTP/1.1" 200 -
+2025-09-20 18:36:29,509 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:29,509 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382589.368426 HTTP/1.1" 200 -
+2025-09-20 18:36:29,575 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:29,576 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382589.5103636 HTTP/1.1" 200 -
+2025-09-20 18:36:29,682 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:29,682 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382589.5769758 HTTP/1.1" 200 -
+2025-09-20 18:36:29,872 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:29,872 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:29] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382589.6833615 HTTP/1.1" 200 -
+2025-09-20 18:36:30,049 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:30,049 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382589.8734415 HTTP/1.1" 200 -
+2025-09-20 18:36:30,199 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382590.0514174 HTTP/1.1" 200 -
+2025-09-20 18:36:30,199 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:30,204 - __main__ - INFO - Message 3 added from mahdi
+2025-09-20 18:36:30,204 - __main__ - INFO - Message 3 sent by mahdi
+2025-09-20 18:36:30,204 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382590.201386 HTTP/1.1" 200 -
+2025-09-20 18:36:30,204 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382587.948042 HTTP/1.1" 200 -
+2025-09-20 18:36:30,764 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:30,765 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:30] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382590.2053962 HTTP/1.1" 200 -
+2025-09-20 18:36:33,049 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:33,049 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382590.2053962 HTTP/1.1" 200 -
+2025-09-20 18:36:33,123 - __main__ - INFO - File uploaded successfully: 6c8ce650bd80405e9f16e5ec08dc98bc.wav (47468 bytes)
+2025-09-20 18:36:33,123 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "POST /upload HTTP/1.1" 200 -
+2025-09-20 18:36:33,126 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:33,129 - __main__ - INFO - Message 4 added from sam
+2025-09-20 18:36:33,129 - __main__ - INFO - Message 4 sent by sam
+2025-09-20 18:36:33,129 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382590.7651744 HTTP/1.1" 200 -
+2025-09-20 18:36:33,131 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382593.0513906 HTTP/1.1" 200 -
+2025-09-20 18:36:33,262 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "GET /media/6c8ce650bd80405e9f16e5ec08dc98bc.wav HTTP/1.1" 200 -
+2025-09-20 18:36:33,278 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:33] "GET /media/6c8ce650bd80405e9f16e5ec08dc98bc.wav HTTP/1.1" 200 -
+2025-09-20 18:36:42,921 - __main__ - INFO - File uploaded successfully: 9abecb9e09f74d97b322cf02ee2d33aa.gif (109595 bytes)
+2025-09-20 18:36:42,921 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:42] "POST /upload HTTP/1.1" 200 -
+2025-09-20 18:36:42,924 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:42] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:42,927 - __main__ - INFO - Message 5 added from sam
+2025-09-20 18:36:42,927 - __main__ - INFO - Message 5 sent by sam
+2025-09-20 18:36:42,929 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:42] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382593.1322265 HTTP/1.1" 200 -
+2025-09-20 18:36:42,929 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:42] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382593.1322265 HTTP/1.1" 200 -
+2025-09-20 18:36:42,934 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:42] "GET /media/9abecb9e09f74d97b322cf02ee2d33aa.gif HTTP/1.1" 200 -
+2025-09-20 18:36:42,934 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:42] "GET /media/9abecb9e09f74d97b322cf02ee2d33aa.gif HTTP/1.1" 200 -
+2025-09-20 18:36:45,123 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:45] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382602.929445 HTTP/1.1" 200 -
+2025-09-20 18:36:45,127 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:45] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:47,724 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:47] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382602.929445 HTTP/1.1" 200 -
+2025-09-20 18:36:47,726 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:47] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:49,838 - __main__ - INFO - File uploaded successfully: 13c58c2081a84f219603db99d049dffd.png (153269 bytes)
+2025-09-20 18:36:49,839 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:49] "POST /upload HTTP/1.1" 200 -
+2025-09-20 18:36:49,842 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:49] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:36:49,848 - __main__ - INFO - Message 6 added from sam
+2025-09-20 18:36:49,848 - __main__ - INFO - Message 6 sent by sam
+2025-09-20 18:36:49,848 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:49] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382605.12442 HTTP/1.1" 200 -
+2025-09-20 18:36:49,848 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:49] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382607.7248027 HTTP/1.1" 200 -
+2025-09-20 18:36:49,853 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:49] "GET /media/13c58c2081a84f219603db99d049dffd.png HTTP/1.1" 200 -
+2025-09-20 18:36:49,861 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:49] "GET /media/13c58c2081a84f219603db99d049dffd.png HTTP/1.1" 200 -
+2025-09-20 18:36:56,376 - __main__ - INFO - Session removed for mahdi (SID: hrh0olsV...)
+2025-09-20 18:36:56,376 - __main__ - INFO - User mahdi disconnected
+2025-09-20 18:36:56,376 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:56] "POST /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE HTTP/1.1" 200 -
+2025-09-20 18:36:56,376 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:56] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382609.8497646 HTTP/1.1" 200 -
+2025-09-20 18:36:56,376 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:36:56] "GET /socket.io/?transport=polling&EIO=4&sid=MCEM16gYE39Pm4VyAAAE&t=1758382609.8497646 HTTP/1.1" 200 -
+2025-09-20 18:37:03,776 - __main__ - INFO - Login attempt started
+2025-09-20 18:37:03,776 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:37:03,776 - __main__ - INFO - Login attempt for username: admin
+2025-09-20 18:37:03,776 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:03] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2025-09-20 18:37:09,763 - __main__ - INFO - Session removed for sam (SID: T1sAagXu...)
+2025-09-20 18:37:09,763 - __main__ - INFO - User sam disconnected
+2025-09-20 18:37:09,763 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:09] "POST /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC HTTP/1.1" 200 -
+2025-09-20 18:37:09,763 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:09] "GET /socket.io/?transport=polling&EIO=4&sid=utmdZoqd7pt1Tv6zAAAC&t=1758382616.3770645 HTTP/1.1" 200 -
+2025-09-20 18:37:12,293 - __main__ - INFO - Cleaning up server resources...
+2025-09-20 18:37:29,504 - config - INFO - Configuration validation passed
+2025-09-20 18:37:29,566 - mysql.connector - INFO - package: mysql.connector.plugins
+2025-09-20 18:37:29,566 - mysql.connector - INFO - plugin_name: caching_sha2_password
+2025-09-20 18:37:29,566 - mysql.connector - INFO - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2025-09-20 18:37:29,573 - __main__ - INFO - Database schema initialized successfully
+2025-09-20 18:37:29,573 - __main__ - INFO - Database connection established successfully
+2025-09-20 18:37:29,573 - __main__ - INFO - Message cache cleared and counter reset
+2025-09-20 18:37:29,577 - __main__ - INFO - Cleared 6 old messages with incompatible encryption format
+2025-09-20 18:37:29,607 - __main__ - INFO - Background tasks started
+2025-09-20 18:37:29,607 - __main__ - INFO - ChatBox server initialized successfully
+2025-09-20 18:37:29,607 - __main__ - INFO - Starting ChatBox server on 127.0.0.1:5000
+2025-09-20 18:37:29,608 - werkzeug - WARNING - Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+2025-09-20 18:37:29,613 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-20 18:37:29,613 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 18:37:33,957 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:33] "GET /config HTTP/1.1" 200 -
+2025-09-20 18:37:40,646 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:40] "[31m[1mPOST /register HTTP/1.1[0m" 400 -
+2025-09-20 18:37:43,902 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:43] "[31m[1mPOST /register HTTP/1.1[0m" 400 -
+2025-09-20 18:37:53,431 - __main__ - INFO - User 'iAmABot' registered successfully
+2025-09-20 18:37:53,431 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:53] "[35m[1mPOST /register HTTP/1.1[0m" 201 -
+2025-09-20 18:37:54,630 - __main__ - INFO - Login attempt started
+2025-09-20 18:37:54,630 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:37:54,630 - __main__ - INFO - Login attempt for username: iAmABot
+2025-09-20 18:37:54,630 - __main__ - INFO - Querying database for user: iAmABot
+2025-09-20 18:37:54,631 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:37:54,631 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:37:54,835 - __main__ - INFO - Password verification successful for user: iAmABot
+2025-09-20 18:37:54,839 - __main__ - INFO - Session created for iAmABot (SID: http_c4b...)
+2025-09-20 18:37:54,839 - __main__ - INFO - User 'iAmABot' logged in successfully
+2025-09-20 18:37:54,839 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:37:54,843 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "GET /socket.io/?transport=polling&EIO=4&t=1758382674.841898 HTTP/1.1" 200 -
+2025-09-20 18:37:54,844 - engineio.server - ERROR - http://127.0.0.1:5000 is not an accepted origin. (further occurrences of this error will be logged with level INFO)
+2025-09-20 18:37:54,845 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382674.8448994 HTTP/1.1[0m" 400 -
+2025-09-20 18:37:54,847 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:54,849 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "GET /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382674.8469005 HTTP/1.1" 200 -
+2025-09-20 18:37:54,852 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:54,852 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "GET /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382674.8494046 HTTP/1.1" 200 -
+2025-09-20 18:37:54,852 - __main__ - INFO - Socket authenticated for iAmABot
+2025-09-20 18:37:54,954 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:54] "GET /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382674.8549669 HTTP/1.1" 200 -
+2025-09-20 18:37:56,512 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:56] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:56,646 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:56] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:56,751 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:56] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:56,869 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:56] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:56,999 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:56] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:57,143 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:57] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:57,254 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:57] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:57,257 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:57] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:37:57,262 - __main__ - INFO - Message 1 added from iAmABot
+2025-09-20 18:37:57,262 - __main__ - INFO - Message 1 sent by iAmABot
+2025-09-20 18:37:57,262 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:57] "GET /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382674.9552803 HTTP/1.1" 200 -
+2025-09-20 18:37:58,122 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:37:58] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:38:00,143 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:00] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:38:01,121 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:01] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:38:19,844 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:19] "GET /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382677.264832 HTTP/1.1" 200 -
+2025-09-20 18:38:19,847 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:19] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:38:40,994 - __main__ - INFO - Session removed for iAmABot (SID: mtojUGRU...)
+2025-09-20 18:38:40,995 - __main__ - INFO - User iAmABot disconnected
+2025-09-20 18:38:40,995 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:40] "POST /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA HTTP/1.1" 200 -
+2025-09-20 18:38:40,995 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:40] "GET /socket.io/?transport=polling&EIO=4&sid=crHfBpaqZNNgIE77AAAA&t=1758382699.8451903 HTTP/1.1" 200 -
+2025-09-20 18:38:44,077 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:44,077 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:44,078 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:44,078 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:44,078 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:44,078 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:44,283 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:44,284 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:44] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:45,197 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:45,197 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:45,197 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:45,197 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:45,198 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:45,198 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:45,403 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:45,403 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:45] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:45,695 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:45,695 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:45,695 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:45,695 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:45,696 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:45,696 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:45,901 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:45,901 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:45] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:46,145 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:46,145 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:46,145 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:46,145 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:46,146 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:46,146 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:46,351 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:46,351 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:46] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:46,568 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:46,568 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:46,568 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:46,569 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:46,569 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:46,569 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:46,774 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:46,775 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:46] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:47,052 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:47,052 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:47,053 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:47,053 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:47,053 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:47,053 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:47,258 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:47,258 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:47] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:49,520 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:49,521 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:49,521 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:49,521 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:49,521 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:49,521 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:49,727 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 18:38:49,730 - __main__ - INFO - Session created for sam (SID: http_51e...)
+2025-09-20 18:38:49,731 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 18:38:49,731 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:38:49,734 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "GET /socket.io/?transport=polling&EIO=4&t=1758382729.7323558 HTTP/1.1" 200 -
+2025-09-20 18:38:49,735 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC&t=1758382729.7343612 HTTP/1.1[0m" 400 -
+2025-09-20 18:38:49,738 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "POST /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC HTTP/1.1" 200 -
+2025-09-20 18:38:49,738 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "GET /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC&t=1758382729.7363608 HTTP/1.1" 200 -
+2025-09-20 18:38:49,742 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "GET /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC&t=1758382729.7398777 HTTP/1.1" 200 -
+2025-09-20 18:38:49,742 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "POST /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC HTTP/1.1" 200 -
+2025-09-20 18:38:49,742 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 18:38:49,843 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:49] "GET /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC&t=1758382729.7444046 HTTP/1.1" 200 -
+2025-09-20 18:38:50,699 - __main__ - INFO - Session removed for sam (SID: x6nFhaww...)
+2025-09-20 18:38:50,699 - __main__ - INFO - User sam disconnected
+2025-09-20 18:38:50,699 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:50] "POST /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC HTTP/1.1" 200 -
+2025-09-20 18:38:50,699 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:50] "GET /socket.io/?transport=polling&EIO=4&sid=RZE6fOoCXbo6VPr5AAAC&t=1758382729.8441293 HTTP/1.1" 200 -
+2025-09-20 18:38:53,345 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:53,345 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:53,345 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:53,345 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:53,346 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:53,346 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:53,551 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:53,551 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:53] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:54,351 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:54,352 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:54,352 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:54,352 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:54,352 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:54,352 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:54,557 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:54,557 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:54] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:54,895 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:54,895 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:54,896 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:54,896 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:54,896 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:54,896 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:55,101 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:55,102 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:55] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:55,564 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:55,564 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:55,564 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:55,564 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:55,565 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:55,565 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:55,769 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:55,769 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:55] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:56,418 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:56,418 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:56,419 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:56,419 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:56,419 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:56,419 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:56,624 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:56,624 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:56] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:56,969 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:56,970 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:56,970 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:56,970 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:56,971 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:56,971 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:57,175 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:57,175 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:57] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:57,551 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:57,551 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:57,552 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:57,552 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:57,552 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:57,552 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:57,757 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:57,757 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:57] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:58,187 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:58,187 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:58,187 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:58,187 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:58,187 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:58,188 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:58,393 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:58,393 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:58] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:58,817 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:58,817 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:58,817 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:58,817 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:58,818 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:58,818 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:59,022 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:59,022 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:59] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:38:59,598 - __main__ - INFO - Login attempt started
+2025-09-20 18:38:59,598 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:38:59,599 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:38:59,599 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:38:59,599 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:38:59,599 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:38:59,804 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:38:59,804 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:38:59] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:39:00,276 - __main__ - INFO - Login attempt started
+2025-09-20 18:39:00,276 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:39:00,276 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:39:00,276 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:39:00,277 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:39:00,277 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:39:00,482 - __main__ - WARNING - Password verification failed for user: sam
+2025-09-20 18:39:00,482 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:00] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-09-20 18:39:15,054 - __main__ - INFO - Login attempt started
+2025-09-20 18:39:15,054 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:39:15,054 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:39:15,055 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:39:15,055 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:39:15,055 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:39:15,260 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 18:39:15,264 - __main__ - INFO - Session created for sam (SID: http_e9a...)
+2025-09-20 18:39:15,264 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 18:39:15,264 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:39:15,267 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "GET /socket.io/?transport=polling&EIO=4&t=1758382755.266425 HTTP/1.1" 200 -
+2025-09-20 18:39:15,269 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=94VlUQduZY6C34DGAAAE&t=1758382755.267424 HTTP/1.1[0m" 400 -
+2025-09-20 18:39:15,271 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "POST /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE HTTP/1.1" 200 -
+2025-09-20 18:39:15,271 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "GET /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE&t=1758382755.2704494 HTTP/1.1" 200 -
+2025-09-20 18:39:15,276 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "POST /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE HTTP/1.1" 200 -
+2025-09-20 18:39:15,276 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "GET /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE&t=1758382755.2729728 HTTP/1.1" 200 -
+2025-09-20 18:39:15,276 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 18:39:15,377 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:15] "GET /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE&t=1758382755.2779782 HTTP/1.1" 200 -
+2025-09-20 18:39:29,718 - __main__ - INFO - Session removed for sam (SID: WxdbMTOG...)
+2025-09-20 18:39:29,718 - __main__ - INFO - User sam disconnected
+2025-09-20 18:39:29,718 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:29] "POST /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE HTTP/1.1" 200 -
+2025-09-20 18:39:29,718 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:29] "GET /socket.io/?transport=polling&EIO=4&sid=94VlUQduZY6C34DGAAAE&t=1758382755.3772407 HTTP/1.1" 200 -
+2025-09-20 18:39:33,968 - __main__ - INFO - Login attempt started
+2025-09-20 18:39:33,968 - __main__ - INFO - Client IP: 127.0.0.1
+2025-09-20 18:39:33,968 - __main__ - INFO - Login attempt for username: sam
+2025-09-20 18:39:33,968 - __main__ - INFO - Querying database for user: sam
+2025-09-20 18:39:33,968 - __main__ - INFO - Database query returned 1 users
+2025-09-20 18:39:33,968 - __main__ - INFO - User data fields: ['username', 'password', 'is_admin', 'is_muted']
+2025-09-20 18:39:34,173 - __main__ - INFO - Password verification successful for user: sam
+2025-09-20 18:39:34,176 - __main__ - INFO - Session created for sam (SID: http_95d...)
+2025-09-20 18:39:34,176 - __main__ - INFO - User 'sam' logged in successfully
+2025-09-20 18:39:34,176 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "POST /login HTTP/1.1" 200 -
+2025-09-20 18:39:34,180 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "GET /socket.io/?transport=polling&EIO=4&t=1758382774.1788156 HTTP/1.1" 200 -
+2025-09-20 18:39:34,190 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "[31m[1mGET /socket.io/?transport=websocket&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG&t=1758382774.1808236 HTTP/1.1[0m" 400 -
+2025-09-20 18:39:34,202 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "POST /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG HTTP/1.1" 200 -
+2025-09-20 18:39:34,202 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "GET /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG&t=1758382774.1918447 HTTP/1.1" 200 -
+2025-09-20 18:39:34,206 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "POST /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG HTTP/1.1" 200 -
+2025-09-20 18:39:34,206 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "GET /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG&t=1758382774.2038658 HTTP/1.1" 200 -
+2025-09-20 18:39:34,206 - __main__ - INFO - Socket authenticated for sam
+2025-09-20 18:39:34,307 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:34] "GET /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG&t=1758382774.2088697 HTTP/1.1" 200 -
+2025-09-20 18:39:35,215 - __main__ - INFO - Session removed for sam (SID: _UD-Y8FA...)
+2025-09-20 18:39:35,215 - __main__ - INFO - User sam disconnected
+2025-09-20 18:39:35,215 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:35] "POST /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG HTTP/1.1" 200 -
+2025-09-20 18:39:35,215 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:39:35] "GET /socket.io/?transport=polling&EIO=4&sid=kaXCxKz-BBVXlnVFAAAG&t=1758382774.3086097 HTTP/1.1" 200 -
+2025-09-20 18:39:39,243 - __main__ - INFO - Cleaning up server resources...

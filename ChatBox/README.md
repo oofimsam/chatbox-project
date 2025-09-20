@@ -89,21 +89,21 @@ The application includes a pre-configured `.env` file. Update it with your setti
 
 ```bash
 # Run the modern server
-python server_modern.py
+python server.py
 
 # Or create users first
-python server_modern.py --create-user --username alice --password secure123
-python server_modern.py --create-admin --username admin --password admin123
+python server.py --create-user --username alice --password secure123
+python server.py --create-admin --username admin --password admin123
 
 # Then run the server
-python server_modern.py --run
+python server.py --run
 ```
 
 ### 5. Client Setup
 
 ```bash
 # Run the modern client
-python main_modern.py
+python main.py
 ```
 
 ## 📖 Detailed Usage
@@ -113,28 +113,28 @@ python main_modern.py
 #### Creating Users
 ```bash
 # Create regular user
-python server_modern.py --create-user --username john --password mypassword123
+python server.py --create-user --username john --password mypassword123
 
 # Create admin user
-python server_modern.py --create-admin --username admin --password adminpass456
+python server.py --create-admin --username admin --password adminpass456
 
 # List all users
-python server_modern.py --list-users
+python server.py --list-users
 
 # Delete user
-python server_modern.py --delete-user john
+python server.py --delete-user john
 ```
 
 #### Server Operation
 ```bash
 # Run with default settings
-python server_modern.py
+python server.py
 
 # Run with custom host/port
-CHAT_SERVER_HOST=0.0.0.0 CHAT_SERVER_PORT=8080 python server_modern.py
+CHAT_SERVER_HOST=0.0.0.0 CHAT_SERVER_PORT=8080 python server.py
 
 # Run in debug mode
-FLASK_DEBUG=true python server_modern.py
+FLASK_DEBUG=true python server.py
 ```
 
 ### Client Features
@@ -334,7 +334,7 @@ lsof -i :5000  # macOS/Linux
 netstat -ano | findstr :5000  # Windows
 
 # Kill process or use different port
-CHAT_SERVER_PORT=8080 python server_modern.py
+CHAT_SERVER_PORT=8080 python server.py
 ```
 
 #### File Upload Issues

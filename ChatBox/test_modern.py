@@ -77,7 +77,7 @@ def test_database_connection():
     print("🔍 Testing database connection...")
 
     try:
-        from server_modern import DatabaseManager
+        from server import DatabaseManager
 
         db = DatabaseManager()
         print("  ✅ Database connection established")
@@ -105,7 +105,7 @@ def test_server_startup():
 
     try:
         # Import server components
-        from server_modern import ChatServer
+        from server import ChatServer
         from config import Config
 
         # Test server initialization (without running)
@@ -146,7 +146,7 @@ def test_client_startup():
         print("  ✅ CustomTkinter window creation successful")
 
         # Test client imports
-        from main_modern import ChatApp, Config
+        from main import ChatApp, Config
         print("  ✅ Client imports successful")
 
         root.destroy()
@@ -197,7 +197,7 @@ def test_user_management():
     print("🔍 Testing user management...")
 
     try:
-        from server_modern import create_user, list_users, delete_user
+        from server import create_user, list_users, delete_user
 
         # Test user creation (dry run)
         print("  ✅ User management functions imported")
@@ -217,7 +217,7 @@ def test_file_operations():
     print("🔍 Testing file operations...")
 
     try:
-        from server_modern import SecurityManager
+        from server import SecurityManager
         from config import Config
 
         security = SecurityManager()
@@ -286,8 +286,8 @@ def run_full_test():
     if passed == total:
         print("🎉 All tests passed! ChatBox Modern is ready to use.")
         print("\n🚀 Quick Start:")
-        print("1. Start server: python server_modern.py")
-        print("2. Start client: python main_modern.py")
+        print("1. Start server: python server.py")
+        print("2. Start client: python main.py")
     else:
         print("⚠️  Some tests failed. Please review the issues above.")
         print("\n🔧 Common solutions:")

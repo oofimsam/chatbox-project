@@ -63,7 +63,7 @@ The modern version includes automatic database schema updates. When you first ru
 
 ```bash
 # Run the modern server (it will auto-migrate)
-python server_modern.py
+python server.py
 ```
 
 The migration will:
@@ -105,8 +105,8 @@ ChatBox/
 ├── README.md                # Comprehensive documentation
 ├── MIGRATION.md             # This migration guide
 ├── config.py                # Modern configuration
-├── main_modern.py           # New client
-├── server_modern.py         # New server
+├── main.py           # New client
+├── server.py         # New server
 ├── main.py                  # Legacy client (backup)
 ├── server.py                # Legacy server (backup)
 ├── uploads/                 # Existing files (preserved)
@@ -249,17 +249,17 @@ voice_widget = VoiceMessageWidget(
 mysql -u root -p chatdb < chatdb_backup.sql
 
 # Run modern server
-python server_modern.py
+python server.py
 
 # Check that data is preserved
-python server_modern.py --list-users
+python server.py --list-users
 ```
 
 ### 2. Test Client Compatibility
 
 ```bash
 # Test login with existing users
-python main_modern.py
+python main.py
 
 # Test features:
 # - Login with existing account
@@ -340,7 +340,7 @@ If you need to rollback to the legacy version:
 ### 1. Stop Modern Server
 ```bash
 # Stop the modern server
-pkill -f server_modern.py
+pkill -f server.py
 ```
 
 ### 2. Restore Database
