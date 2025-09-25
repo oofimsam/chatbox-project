@@ -851,16 +851,23 @@ class ChatServer:
             secure_filename = self.security.generate_secure_filename(file.filename)
             file_path = Config.UPLOAD_DIR / secure_filename
 
-            # Save file
-            file.save(str(file_path))
+            # Read file data and encrypt it
+            file.seek(0)
+            file_data = file.read()
+            file_size = len(file_data)
+
+            # Encrypt file data with master key
+            encrypted_data = self.messages.master_fernet.encrypt(file_data)
+
+            # Save encrypted file
+            with open(str(file_path), 'wb') as encrypted_file:
+                encrypted_file.write(encrypted_data)
 
             # Set permissions
             try:
                 os.chmod(str(file_path), 0o644)
             except:
                 pass
-
-            file_size = file_path.stat().st_size
 
             logger.info(f"File uploaded successfully: {secure_filename} ({file_size} bytes)")
 
@@ -877,7 +884,7 @@ class ChatServer:
             return jsonify({"success": False, "error": "Upload failed"}), 500
 
     def _serve_media(self, filename: str):
-        """Serve uploaded media files"""
+        """Serve uploaded media files with decryption"""
         try:
             # Security: validate filename
             secure_filename = os.path.basename(filename)
@@ -889,11 +896,42 @@ class ChatServer:
             if not file_path.exists():
                 return jsonify({"error": "File not found"}), 404
 
-            return send_from_directory(
-                Config.UPLOAD_DIR,
-                secure_filename,
-                as_attachment=False
+            # Read and decrypt the file
+            with open(str(file_path), 'rb') as encrypted_file:
+                encrypted_data = encrypted_file.read()
+
+            # Decrypt file data with master key
+            try:
+                decrypted_data = self.messages.master_fernet.decrypt(encrypted_data)
+            except Exception as e:
+                logger.error(f"File decryption error for {filename}: {e}")
+                return jsonify({"error": "File decryption failed"}), 500
+
+            # Determine content type
+            import mimetypes
+            mimetype = mimetypes.guess_type(filename)[0]
+            if not mimetype:
+                # Fallback based on file extension
+                ext = os.path.splitext(filename)[1].lower()
+                if ext in ['.wav', '.mp3', '.ogg', '.m4a']:
+                    mimetype = 'audio/wav' if ext == '.wav' else 'audio/mpeg'
+                elif ext in ['.png', '.jpg', '.jpeg', '.gif', '.bmp', '.webp']:
+                    mimetype = 'image/jpeg' if ext in ['.jpg', '.jpeg'] else f'image/{ext[1:]}'
+                else:
+                    mimetype = 'application/octet-stream'
+
+            # Create response with decrypted data
+            from flask import Response
+            response = Response(
+                decrypted_data,
+                mimetype=mimetype,
+                headers={
+                    'Cache-Control': 'no-cache, no-store, must-revalidate',
+                    'Pragma': 'no-cache',
+                    'Expires': '0'
+                }
             )
+            return response
 
         except Exception as e:
             logger.error(f"Media serve error: {e}")
